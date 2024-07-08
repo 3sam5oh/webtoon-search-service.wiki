@@ -4,10 +4,8 @@
   </ul>
 
 
-<h1>프로젝트 가이드라인</h1>
-
 <details>
-  <summary><h2>⚙️ Git</h2></summary>
+  <summary><h1>⚙️ Git</h1></summary>
   
   <h3>💬 Git Commit Messages (커밋 메시지)</h3>
   <ul>
@@ -29,7 +27,7 @@
 </details>
 
 <details>
-  <summary><h2>🛠️ CI/CD (지속적 통합/지속적 배포)</h2></summary>
+  <summary><h1>🛠️ CI/CD (지속적 통합/지속적 배포)</h1></summary>
   
   <ul>
     <li><a href="#ci-cd-setup">CI/CD Setup</a></li>
@@ -39,7 +37,7 @@
 </details>
 
 <details>
-  <summary><h2>🤝 Collaboration (협업)</h2></summary>
+  <summary><h1>🤝 Collaboration (협업)</h1></summary>
   
   <ul>
     <li><a href="#collaboration-tools">Collaboration Tools</a></li>
