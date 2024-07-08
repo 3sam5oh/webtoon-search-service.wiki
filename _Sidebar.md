@@ -27,7 +27,7 @@
 </details>
 
 <details>
-  <summary><h1>🛠️ CI/CD (지속적 통합/지속적 배포)</h1></summary>
+  <summary><h1>🛠️ CI/CD </h1></summary>
   
   <ul>
     <li><a href="#ci-cd-setup">CI/CD Setup</a></li>
