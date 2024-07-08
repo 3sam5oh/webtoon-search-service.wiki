@@ -37,7 +37,7 @@
   </ul>
 </details>
 
-<h1>🤝 Collaboration (협업)</h1>
+<h1>🤝 Collaboration </h1>
 <details>
   <summary>Collaboration Guidelines</summary>
   <ul>
