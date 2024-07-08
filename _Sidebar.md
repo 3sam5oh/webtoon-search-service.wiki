@@ -4,8 +4,9 @@
   </ul>
 
 
+<h1> ⚙️ Git </h1>
 <details>
-  <summary><h1> ⚙️ Git </h1></summary>
+  <summary>전체 보기</summary>
   <ul>
     <li>
       <details>
@@ -88,6 +89,7 @@
     </li>
   </ul>
 </details>
+
 
 
 
