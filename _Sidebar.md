@@ -40,57 +40,21 @@
         </ul>
       </details>
     </li>
-    <li>
+
+  </ul>
+</details>
+
+<h1> 🛠️ CI/CD and Collaboration (지속적 통합/지속적 배포 및 협업) </h1>
       <details>
-        <summary>🔖 Versioning (버전 관리)</summary>
-        <ul>
-          <li><a href="#semantic-versioning">Semantic Versioning</a></li>
-          <li><a href="#version-tag-rules">Version Tag Rules</a></li>
-        </ul>
-      </details>
-    </li>
-    <li>
-      <details>
-        <summary>🧹 Code Style and Linting (코드 스타일 및 린팅)</summary>
-        <ul>
-          <li><a href="#code-style-guide">Code Style Guide</a></li>
-          <li><a href="#linting-tools">Linting Tools</a></li>
-        </ul>
-      </details>
-    </li>
-    <li>
-      <details>
-        <summary>🚀 Continuous Integration (CI) / Continuous Deployment (CD) (지속적 통합/지속적 배포)</summary>
+        <summary>🛠️ CI/CD and Collaboration (지속적 통합/지속적 배포 및 협업)</summary>
         <ul>
           <li><a href="#ci-cd-setup">CI/CD Setup</a></li>
           <li><a href="#automated-testing">Automated Testing</a></li>
           <li><a href="#deployment-strategy">Deployment Strategy</a></li>
-        </ul>
-      </details>
-    </li>
-    <li>
-      <details>
-        <summary>🤝 Collaboration and Communication (협업 및 커뮤니케이션)</summary>
-        <ul>
           <li><a href="#collaboration-tools">Collaboration Tools</a></li>
           <li><a href="#communication-best-practices">Communication Best Practices</a></li>
-        </ul>
       </details>
     </li>
-    <li>
-      <details>
-        <summary>📄 Documentation (문서화)</summary>
-        <ul>
-          <li><a href="#code-comments">Code Comments</a></li>
-          <li><a href="#writing-readme">Writing README</a></li>
-          <li><a href="#using-wiki">Using Wiki</a></li>
-        </ul>
-      </details>
-    </li>
-  </ul>
-</details>
-
-
 
 
 <h1> 📈 Backend Language Research </h1>
