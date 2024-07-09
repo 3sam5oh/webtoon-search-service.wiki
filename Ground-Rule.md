@@ -18,7 +18,46 @@
 
 ## Git Commit Convention
 ### Commit Structure
-[Commit Structure에 대한 내용]
+커밋 메시지 작성 시 주의사항:
+1. 제목은 50자 이내로 작성
+2. 영문 작성 시 제목 첫 글자는 대문자로 시작 (한글 작성은 자유)
+3. 제목 끝에 마침표 생략
+4. 제목은 명령문으로 작성 (예: "Add feature" 대신 "Add feature"로 작성)
+5. 본문은 72자마다 줄바꿈
+6. 본문은 "어떻게" 보다 "무엇을", "왜"에 초점을 맞춰 작성
+
+#### 예시(영문)
+```
+feat(user): Implement createUser method
+
+- Add createUser method in UserService
+- Implement input validation for user data
+- Create unit tests for createUser method
+
+Related to #23
+```
+
+#### 예시(한글)
+```
+기능(사용자): createUser 메소드 구현
+
+- UserService에 createUser 메소드 추가
+- 사용자 데이터에 대한 입력 유효성 검사 구현
+- createUser 메소드에 대한 단위 테스트 작성
+
+관련 이슈 #23
+```
+
+#### 예시(한글-영문 혼합)
+```
+개선(user): updateUser 메소드 성능 최적화
+
+- Implement caching for frequently accessed user data
+- 데이터베이스 쿼리 최적화로 응답 시간 50% 단축
+- Add logging for tracking update operations
+
+Related to #42, #45
+```
 
 ### Commit Types
 [Commit Types에 대한 내용]
