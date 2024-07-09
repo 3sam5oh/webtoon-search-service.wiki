@@ -16,7 +16,7 @@
   - [PR Template Example](Ground-Rule#PR-Template-Example)
 </details>
 
-<h1> 📈 Backend Language Research </h1>
+<h1> 📈 BE Language Research </h1>
   <ul>
     <li> <a href=""></a>🧪 test </li>
   </ul>
