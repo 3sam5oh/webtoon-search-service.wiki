@@ -134,7 +134,7 @@ GitHub Flow는 간단하고 효과적인 브랜칭 전략으로, 지속적인 �
 1. 새 기능 개발 또는 버그 수정 시:
    - main 브랜치에서 새 브랜치를 생성합니다.
 2. 사용 중인 작업유형(ex. feature) 재활용
-   - style, refactor, test,chore, question, wontfix와 같은 커밋 타입은 feature 브랜치에서 작업을 수행합니다.
+   - `style`, `refactor`, `test`, `chore`, `question`, `wontfix`와 같은 커밋 타입은 feature 브랜치에서 작업을 수행합니다.
 
 ## 🔀 Pull Request Guidelines
 ### PR Writing Tips
