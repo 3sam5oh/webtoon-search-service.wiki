@@ -10,6 +10,10 @@
   - [Code Review Process](Ground-Rule#Code-Review-Process)
   - [PR Template Example](Ground-Rule#PR-Template-Example)
 
+<!-- System Architecture -->
+# [📐 System Architecture](System-Architecture)
+- [🔖 Initial-Architecture](System-Architecture#Initial-Architecture)
+
 <!-- BE Resources Section -->
 # [🧰 BE Resources](BE-Resources)
 
