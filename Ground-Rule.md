@@ -117,7 +117,7 @@ Closes #42, #45
 9.  `wontfix`: 수정하지 않기로 결정한 이슈에 대한 커밋
 
 ## 🌿 Branching Strategy
-### GitHub Flow 전략
+### Github Flow 전략
 GitHub Flow는 간단하고 효과적인 브랜칭 전략으로, 지속적인 배포를 지원합니다. 이 전략의 핵심은 `main` 브랜치와 기능별 브랜치의 사용입니다.
 
 1. **main 브랜치**
