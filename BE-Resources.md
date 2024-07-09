@@ -1,18 +1,52 @@
 # JAVA(JDK)
 
+- version : jdk21
+
+[virtual threads](https://openjdk.org/jeps/444)<br>
+[jdk21 공식문서](https://openjdk.org/projects/jdk/21/)
+
+사진은 어떻게 넣죠 ?ㅠ모르겠어여
+
+jdk17을 굳이 쓸 이유가 없음...!
+
+
 # Spring Boot
+
+- version : 3.3.1
+
 
 # Lombok
 
+- version : 1.18.34
+
+
 # MapStruct
 
-# Spring Security
+- version : 1.5.5
+
+* mapstruct vs modelMapper
+1. 컴파일 시점 매핑코드 생성 -> 빠른 성능, 안전성보장, 오류감소
+2. Annotation processor
+3. 복잡한 매핑에 더 유연.
+
+*dependency
+implementation 'org.mapstruct:mapstruct:1.5.5.Final'
+annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
+
+// Lombok과 함께 사용할 경우  )))lombok -> mapstruct 순으로
+annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.2.0'
+
 
 # JWT
+
+jjwt-api-0.11.5
+
 
 # Sops
 
 # DB MySQL
+version : 8.0.33
+
 
 # OpenSearch(with dependency)
 
