@@ -21,7 +21,7 @@
 > - 개발 환경 문서화
 > - 도입 기술 문서화 
 
-[맨 위로 ↑](#-Ground Rule)
+[맨 위로 ↑](#-Ground-Rule)
 
 ## 💬 Git Commit Convention
 ### Commit Structure
