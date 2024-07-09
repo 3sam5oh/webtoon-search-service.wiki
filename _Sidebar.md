@@ -1,12 +1,12 @@
 ### [⚙️ Ground Rule](Ground-Rule)
 
 - [📅 Planning](Ground-Rule#planning)
-- [💬 Git Commit Convention](Ground-Rule#git-commit-convention)
+- 💬 Git Commit Convention
   - [Commit Structure](Ground-Rule#commit-structure)
   - [Commit Types](Ground-Rule#commit-types)
-- [🌿 Branching Strategy](Ground-Rule#branching-strategy)
+- 🌿 Branching Strategy
   - [Git Flow](Ground-Rule#git-flow)
-- [🔀 Pull Request (PR) Guidelines](Ground-Rule#pull-request-guidelines)
+- 🔀 Pull Request (PR) Guidelines
   - [PR Writing Tips](Ground-Rule#pr-writing-tips)
   - [Code Review Process](Ground-Rule#code-review-process)
   - [PR Template Example](Ground-Rule#pr-template-example)
