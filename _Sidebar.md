@@ -14,6 +14,6 @@
 # [🧰 BE Resources](BE-Resources)
 
 <!-- BE Conventions Section -->
-# [🖥️ BE Convention](BE-Conv)
-- 📁 [Directory Structure](BE-Conv#Directory-Structure)
-- 🎨 [Code Styling](BE-Conv#Code-Style)
+# [🖥️ BE Convention](BE-Conventions)
+- 📁 [Directory Structure](BE-Conventions#Directory-Structure)
+- 🎨 [Code Styling](BE-Conventions#Code-Style)
