@@ -1,6 +1,6 @@
 # ⚙️ Ground Rule
 
-## 📅 Collaboration
+## 🤝 Collaboration
 우리 팀은 효율적인 협업을 위해 다음 도구들을 활용합니다
 
 1. **GitHub Discussions**
