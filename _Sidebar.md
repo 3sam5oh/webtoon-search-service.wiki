@@ -1,9 +1,3 @@
-<h1> 📅 Planning </h1>
-  <ul>
-    <li> <a href=""></a>🧪 test </li>
-  </ul>
-
-
 <h1>⚙️ Ground Rule</h1>
 <details>
   <summary>📅 Planning </summary>
