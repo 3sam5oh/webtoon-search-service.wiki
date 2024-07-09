@@ -16,10 +16,15 @@
   - [PR Template Example](Ground-Rule#PR-Template-Example)
 </details>
 
-<h1> 📈 BE Language Research </h1>
-  <ul>
-    <li> <a href=""></a>🧪 test </li>
-  </ul>
+<details>
+<summary>
+
+# 🖥️ BE Resources
+
+</summary>
+
+- [JAVA](BE-Resources#JAVA(JDK))
+</details>
 
 <details>
 <summary>
@@ -30,7 +35,6 @@
 
 - 📁 [Directory Structure](Backend-Convention#Direction-Structure)
 - 🎨 [Code Styling](Backend-Convention#Code-Style)
-
 </details>
 
 <h1> 📈 Monitoring System </h1>
