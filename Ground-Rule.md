@@ -1,4 +1,10 @@
 # ⚙️ Ground Rule
+## 목차
+- [📅 Collaboration](#-collaboration)
+- [💬 Git Commit Convention](#-git-commit-convention)
+- [🌿 Branching Strategy](#-branching-strategy)
+- [🔀 Pull Request Guidelines](#-pull-request-guidelines)
+
 ## 📅 collaboration
 우리 팀은 효율적인 협업을 위해 다음 도구들을 활용합니다
 
@@ -115,6 +121,8 @@ Closes #42, #45
 7.  `chore`: 그 외 자잘한 수정에 대한 커밋 (빌드 스크립트 수정 등)
 8.  `question`: 프로젝트에 대한 질문 혹은 추가 정보 요청
 9.  `wontfix`: 수정하지 않기로 결정한 이슈에 대한 커밋
+
+[맨 위로 ↑](#목차)
 
 ## 🌿 Branching Strategy
 ### Github Flow 전략
