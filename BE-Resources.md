@@ -26,6 +26,14 @@
 
 # Doker
 
+- version: 27.0.3
+
+[Docker 공식 문서](https://docs.docker.com)
+
+<br><br>
+
+***
+
 # K8s
 
 - version: 1.30
@@ -55,9 +63,6 @@
   - implementation 'io.micrometer:micrometer-registry-prometheus'
 
 [Prometheus 공식 문서](https://prometheus.io/docs/introduction/overview/)
-
-### 의견
-- 알려주실 분 구합니다.. - 준형
 
 <br><br>
 
