@@ -74,6 +74,8 @@ Amazon S3 Glacier Deep Archive
 - implementation(platform("software.amazon.awssdk:bom:2.21.1"))
 - implementation("software.amazon.awssdk:s3")
 
+[aws-sdk-java-v2 Github](https://github.com/aws/aws-sdk-java-v2/blob/master/README.md)
+
 [AWS SDK JDK 21 support](https://github.com/search?q=repo%3Aaws%2Faws-sdk-java-v2%20jdk&type=code)
 
 <img width="419" alt="스크린샷 2024-07-09 오후 5 13 53" src="https://github.com/3sam5oh/webtoon-recommendation-service/assets/45275759/feb9e4df-b708-406c-935f-8d24b41a2a87">
