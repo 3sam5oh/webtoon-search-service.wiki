@@ -2,7 +2,7 @@
 <details>
   <summary>📅 Planning </summary>
   <ul>
-    <li><a href="#Ground Rule">계획 설계 및 공유 방식</a></li>
+    <li><a href=["#Ground Rule"](https://github.com/3sam5oh/webtoon-recommendation-service/wiki/Ground-Rule)>계획 설계 및 공유 방식</a></li>
   </ul>
 </details>
 
