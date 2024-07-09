@@ -6,6 +6,13 @@
 
 <h1>⚙️ Ground Rule</h1>
 <details>
+  <summary>📅 Planning </summary>
+  <ul>
+    <li><a href="#commit-structure">계획 설계 및 공유 방식</a></li>
+  </ul>
+</details>
+
+<details>
   <summary>💬 Git Commit Convention (커밋 메시지)</summary>
   <ul>
     <li><a href="#commit-structure">Commit Structure</a></li>
