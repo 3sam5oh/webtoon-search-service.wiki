@@ -28,26 +28,51 @@
 
 # K8s
 
-# Grafana, Prometheus(모니터링 및 시각화)
-### Grafana
+- version: 1.30
 
-- version: 11.1
+[Kubernetes 공식 문서](https://kubernetes.io/ko/docs/home/)
 
-### Prometheus
-
-- version: 2.53
+[Amazon EKS](https://docs.aws.amazon.com/ko_kr/eks/)
 
 <br><br>
 
 ***
 
-# Grafana k6(부하테스트)
+# Grafana, Prometheus (모니터링 및 시각화)
+### Grafana
+
+- version: 11.1
+
+[Grafana 공식 문서](https://grafana.com/docs/grafana/v11.1/)
+
+<br>
+
+### Prometheus
+
+- version: 2.53
+- Dependencies
+  - implementation 'org.springframework.boot:spring-boot-starter-actuator'&nbsp;&nbsp;&nbsp;&nbsp;// Promethesus에서 사용할 메트릭 정보를 위해
+  - implementation 'io.micrometer:micrometer-registry-prometheus'
+
+[Prometheus 공식 문서](https://prometheus.io/docs/introduction/overview/)
+
+### 의견
+- 알려주실 분 구합니다.. - 준형
+
+<br><br>
+
+***
+
+# Grafana k6 (부하 테스트)
 
 - version: 0.52.x
 - CLI 도구로 설치해서 사용
 - Javasccript 사용
 
 [Grafana k6 공식 문서](https://grafana.com/docs/k6/latest/)
+
+### 의견
+- 스터디 필요
 
 ### From GPT
 Grafana k6는 오픈 소스 성능 테스트 도구로, 개발자와 DevOps 팀이 웹 애플리케이션, API 및 마이크로서비스의 성능을 테스트하고 모니터링할 수 있도록 설계되었습니다. Grafana Labs가 인수하여 Grafana 생태계의 일부가 되었습니다. 주요 기능과 특징은 다음과 같습니다.
