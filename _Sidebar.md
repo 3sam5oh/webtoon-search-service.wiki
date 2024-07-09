@@ -29,7 +29,7 @@
 </summary>
 
 - 📁 [Directory Structure](Backend-Convention#Direction-Structure)
-- 🎨 [Code Styling Convention](Backend-Convention#Code-Style-Convention)
+- 🎨 [Code Styling](Backend-Convention#Code-Style)
 
 </details>
 
