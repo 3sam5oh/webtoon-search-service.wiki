@@ -1,11 +1,11 @@
 # ⚙️ Ground Rule
-### collaboration
+## collaboration
 우리 팀은 효율적인 협업을 위해 다음 도구들을 활용합니다
 
 1. **GitHub Discussions:**
 > - 프로젝트 관련 토론 및 아이디어 공유
-> - 주간 회의 안건 및 결과 정리
-> - 기술적 의사결정 기록
+> - 주간 회의 안건 및 결과 정리 (일일 회의)
+> - 기술적 의사결정 기록 (멘토링 일지)
 
 2. **GitHub Projects:**
 > - 스프린트 계획 및 작업 항목 관리
@@ -15,8 +15,6 @@
 3. **Discord:**
 > - 실시간 커뮤니케이션 및 빠른 의사결정
 > - 기술 지원 및 문제 해결을 위한 채널 운영
-
-***
 
 ## Git Commit Convention
 ### Commit Structure
