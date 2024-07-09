@@ -1,6 +1,6 @@
 # ⚙️ Ground Rule
 
-## 📅 collaboration
+## 📅 Collaboration
 우리 팀은 효율적인 협업을 위해 다음 도구들을 활용합니다
 
 1. **GitHub Discussions**
@@ -21,7 +21,7 @@
 > - 개발 환경 문서화
 > - 도입 기술 문서화 
 
-[맨 위로 ↑](#-ground-rule)
+[맨 위로 ↑](#-collaboration)
 
 ## 💬 Git Commit Convention
 ### Commit Structure
