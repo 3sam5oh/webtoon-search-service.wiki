@@ -24,7 +24,7 @@
 
 # LogStash / Fluentbit
 
-# Doker
+# Docker
 
 - version: 27.0.3
 
