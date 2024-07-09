@@ -1,4 +1,4 @@
-### [⚙️ Ground Rule](Ground-Rule)
+## [⚙️ Ground Rule](Ground-Rule)
 
 - [📅 Planning](Ground-Rule#planning)
 - 💬 Git Commit Convention
