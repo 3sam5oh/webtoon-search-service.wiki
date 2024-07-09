@@ -11,7 +11,7 @@
   - [PR Template Example](Ground-Rule#PR-Template-Example)
 
 <!-- BE Resources Section -->
-# [🖥️ BE Resources](BE-Resources)
+# [🧰 BE Resources](BE-Resources)
 
 <!-- BE Convention Section -->
 # [🖥️ BE Convention](BE-Conv)
