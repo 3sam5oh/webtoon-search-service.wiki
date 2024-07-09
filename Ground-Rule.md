@@ -37,11 +37,11 @@
 
 #### 커밋 메시지 구조
 ```
-\<type>(\<scope>): \<title>
+<type>(<scope>): <title>
 
-\<body>
+<body>
 
-\<footer>
+<footer>
 ```
 
 #### 예시(영문)
