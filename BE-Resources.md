@@ -1,5 +1,3 @@
-# Resource List
-
 ## JAVA(JDK)
 
 ## Spring Boot
