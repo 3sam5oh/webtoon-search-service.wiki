@@ -5,7 +5,7 @@
 
 </summary>
 
-- [📅 Planning](Ground-Rule#Collaboration)
+- [📅 Collaboration](Ground-Rule#Collaboration)
 - 💬 Git Commit Convention
   - [Commit Structure](Ground-Rule#commit-structure)
   - [Commit Types](Ground-Rule#commit-types)
