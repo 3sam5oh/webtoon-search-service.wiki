@@ -12,7 +12,7 @@
 
 <!-- BE Resources Section -->
 # [🖥️ BE Resources](BE-Resources)
-- [JAVA](BE-Resources#JAVA-JDK)
+- [JAVA](BE-Resources)
 
 <!-- BE Convention Section -->
 # [🖥️ BE Convention](BE-Conv)
