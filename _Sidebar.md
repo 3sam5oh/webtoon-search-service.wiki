@@ -1,9 +1,5 @@
-<details>
-<summary>
-
-# ⚙️ Ground Rule
-</summary>
-
+<!-- Ground Rule Section -->
+# [⚙️ Ground Rule](Ground-Rule)
 - [📅 Collaboration](Ground-Rule#-Collaboration)
 - 💬 Git Commit Convention
   - [Commit Structure](Ground-Rule#Commit-Structure)
@@ -13,28 +9,12 @@
 - 🔀 Pull Request (PR) Guidelines
   - [Code Review Process](Ground-Rule#Code-Review-Process)
   - [PR Template Example](Ground-Rule#PR-Template-Example)
-</details>
 
-<details>
-<summary>
+<!-- BE Resources Section -->
+# [🖥️ BE Resources](BE-Resources)
+- [JAVA](BE-Resources#JAVA-JDK)
 
-# 🖥️ BE Resources
-</summary>
-
-- [JAVA](BE-Resources#JAVA(JDK))
-</details>
-
-<details>
-<summary>
-
-# 🖥️ BE Convention
-</summary>
-
-- 📁 [Directory Structure](Backend-Convention#Direction-Structure)
-- 🎨 [Code Styling](Backend-Convention#Code-Style)
-</details>
-
-<h1> 📈 Monitoring System </h1>
-  <ul>
-    <li> <a href=""></a>🧪 test </li>
-  </ul>
+<!-- BE Convention Section -->
+# [🖥️ BE Convention](BE-Conv)
+- 📁 [Directory Structure](BE-Conv#Directory-Structure)
+- 🎨 [Code Styling](BE-Conv#Code-Style)
