@@ -12,7 +12,7 @@
 
 <!-- System Architecture -->
 # [📐 System Architecture](System-Architecture)
-- [🔖 Initial-Architecture](System-Architecture#Initial-Architecture)
+- 🔖 [Initial-Architecture](System-Architecture#Initial-Architecture)
 
 <!-- BE Resources Section -->
 # [🧰 BE Resources](BE-Resources)
