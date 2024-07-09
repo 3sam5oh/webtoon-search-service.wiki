@@ -45,6 +45,10 @@
 
 
 ### Ollama(Llama3 8B)
+
+[Ollama Github](https://github.com/ollama/ollama),
+[Llama 3 Requirements](https://llamaimodel.com/requirements/)
+
 <img width="647" alt="스크린샷 2024-07-09 오후 2 46 44" src="https://github.com/3sam5oh/webtoon-recommendation-service/assets/45275759/f41f3e77-a79d-4165-b97d-95e4fe062f3e">
 <img width="1119" alt="스크린샷 2024-07-09 오후 2 46 21" src="https://github.com/3sam5oh/webtoon-recommendation-service/assets/45275759/d3df9e93-266f-4546-87bc-377f0df793a2">
 
