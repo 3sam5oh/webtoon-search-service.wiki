@@ -1,7 +1,5 @@
 # ⚙️ Ground Rule
 
-
-
 ## Planning
 [계획 설계 및 공유 방식에 대한 내용]
 
