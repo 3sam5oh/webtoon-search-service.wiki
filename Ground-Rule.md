@@ -19,12 +19,16 @@
 ## Git Commit Convention
 ### Commit Structure
 커밋 메시지 작성 시 주의사항:
-1. 제목은 50자 이내로 작성
-2. 영문 작성 시 제목 첫 글자는 대문자로 시작 (한글 작성은 자유)
+1. 제목은 50자 이내로 제한
+2. 제목의 형식: "\<type>(\<scope>): \<short summary>"
+   - type과 scope는 반드시 영문 소문자로 작성
+   - summary는 첫 글자만 대문자로 시작
 3. 제목 끝에 마침표 생략
 4. 제목은 명령문으로 작성 (예: "Add feature" 대신 "Add feature"로 작성)
-5. 본문은 72자마다 줄바꿈
-6. 본문은 "어떻게" 보다 "무엇을", "왜"에 초점을 맞춰 작성
+5. 본문은 한글 또는 영문으로 작성 가능하며, 72자마다 줄바꿈
+6. 본문은 "어떻게"보다 "무엇을", "왜"에 초점을 맞춰 작성
+
+#### 예시(영문 본문)
 
 #### 예시(영문)
 ```
@@ -39,7 +43,7 @@ Related to #23
 
 #### 예시(한글)
 ```
-기능(사용자): createUser 메소드 구현
+feat(user): createUser 메소드 구현
 
 - UserService에 createUser 메소드 추가
 - 사용자 데이터에 대한 입력 유효성 검사 구현
@@ -50,7 +54,7 @@ Related to #23
 
 #### 예시(한글-영문 혼합)
 ```
-개선(user): updateUser 메소드 성능 최적화
+feat(user): updateUser 메소드 성능 최적화
 
 - Implement caching for frequently accessed user data
 - 데이터베이스 쿼리 최적화로 응답 시간 50% 단축
