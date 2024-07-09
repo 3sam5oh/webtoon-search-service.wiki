@@ -43,7 +43,7 @@ Related to #23
 
 #### 예시(한글)
 ```
-feat(user): createUser 메소드 구현
+feat(user): CreateUser 메소드 구현
 
 - UserService에 createUser 메소드 추가
 - 사용자 데이터에 대한 입력 유효성 검사 구현
@@ -54,7 +54,7 @@ feat(user): createUser 메소드 구현
 
 #### 예시(한글-영문 혼합)
 ```
-feat(user): updateUser 메소드 성능 최적화
+feat(user): UpdateUser 메소드 성능 최적화
 
 - Implement caching for frequently accessed user data
 - 데이터베이스 쿼리 최적화로 응답 시간 50% 단축
