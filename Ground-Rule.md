@@ -119,7 +119,7 @@ Closes #42, #45
 8.  `question`: 프로젝트에 대한 질문 혹은 추가 정보 요청
 9.  `wontfix`: 수정하지 않기로 결정한 이슈에 대한 커밋
 
-[맨 위로 ↑](#-collaboration)
+[맨 위로 ↑](#%EF%B8%8F-ground-rule)
 
 ## 🌿 Branching Strategy
 ### Github Flow 전략
@@ -141,7 +141,7 @@ GitHub Flow는 간단하고 효과적인 브랜칭 전략으로, 지속적인 �
 2. 사용 중인 작업유형(ex. feature) 재활용
    - `style`, `refactor`, `test`, `chore`, `question`, `wontfix`와 같은 커밋 타입은 feature 브랜치에서 작업을 수행합니다.
 
-[맨 위로 ↑](#-collaboration)
+[맨 위로 ↑](#%EF%B8%8F-ground-rule)
 
 ## 🔀 Pull Request Guidelines
 ### Code Review Process
@@ -186,4 +186,4 @@ PR이 다음 요구 사항을 충족하는지 확인하세요.
 - [ ] 변경 사항에 대한 테스트를 했습니다.(버그 수정/기능에 대한 테스트).
 ```
 
-[맨 위로 ↑](#-collaboration)
+[맨 위로 ↑](#%EF%B8%8F-ground-rule)
