@@ -2,7 +2,6 @@
 <summary>
 
 # ⚙️ Ground Rule
-
 </summary>
 
 - [📅 Collaboration](Ground-Rule#-Collaboration)
@@ -20,7 +19,6 @@
 <summary>
 
 # 🖥️ BE Resources
-
 </summary>
 
 - [JAVA](BE-Resources#JAVA(JDK))
@@ -30,7 +28,6 @@
 <summary>
 
 # 🖥️ BE Convention
-
 </summary>
 
 - 📁 [Directory Structure](Backend-Convention#Direction-Structure)
