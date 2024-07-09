@@ -117,24 +117,24 @@ Closes #42, #45
 9.  `wontfix`: 수정하지 않기로 결정한 이슈에 대한 커밋
 
 ## 🌿 Branching Strategy
-### GitHub Flow
-
+### GitHub Flow 전략
 GitHub Flow는 간단하고 효과적인 브랜칭 전략으로, 지속적인 배포를 지원합니다. 이 전략의 핵심은 `main` 브랜치와 기능별 브랜치의 사용입니다.
 
-1. **main 브랜치**:
+1. **main 브랜치**
    - 항상 안정적이고 배포 가능한 상태를 유지합니다.
    - 모든 변경사항은 이 브랜치에 병합됩니다.
 
-2. **기능 브랜치**:
+2. **기능 브랜치**
    - 새로운 기능 개발이나 버그 수정을 위해 생성합니다.
    - main 브랜치에서 분기하여 생성합니다.
    - 명명 규칙: `작업유형/기능명`
    - 예: `feature/payment-gateway`, `fix/login-error`
 
-### 작업 흐름:
-
+### 작업 흐름
 1. 새 기능 개발 또는 버그 수정 시:
    - main 브랜치에서 새 브랜치를 생성합니다.
+2. 사용 중인 작업유형(ex feature) 재활용
+   - style, refactor, wonfix와 같은 커밋 타입은 feature 브랜치에서 작업을 수행합니다.
 
 ## 🔀 Pull Request Guidelines
 ### PR Writing Tips
