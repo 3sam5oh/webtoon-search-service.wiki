@@ -28,13 +28,20 @@
 
 # K8s
 
-# Grafana, Prometheus
+# Grafana, Prometheus(모니터링 및 시각화)
+### Grafana
+
+- version: 11.1
+
+### Prometheus
+
+- version: 2.53
 
 <br><br>
 
 ***
 
-# Grafana k6
+# Grafana k6(부하테스트)
 
 - version: 0.52.x
 - CLI 도구로 설치해서 사용
