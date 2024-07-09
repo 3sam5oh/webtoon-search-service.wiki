@@ -1,38 +1,42 @@
-## JAVA(JDK)
+# JAVA(JDK)
 
-## Spring Boot
+# Spring Boot
 
-## Lombok
+# Lombok
 
-## MapStruct
+# MapStruct
 
-## Spring Security
+# Spring Security
 
-## JWT
+# JWT
 
-## Sops
+# Sops
 
-## DB MySQL
+# DB MySQL
 
-## OpenSearch(with dependency)
+# OpenSearch(with dependency)
 
-## Loki
+# Loki
 
-## Redis / ElasticCache
+# Redis / ElasticCache
 
-## Nginx
+# Nginx
 
-## LogStash / Fluentbit
+# LogStash / Fluentbit
 
-## Doker
+# Doker
 
-## K8s
+# K8s
 
-## Grafana, Prometheus
+# Grafana, Prometheus
 
-## k6
+# k6
 
-## Amazon S3(with dependency)
+<br><br>
+
+***
+
+# Amazon S3(with dependency)
 ### Amazon S3
 1. 주요 목적: 일반적인 데이터 저장 및 액세스
 2. 액세스 속도: 즉시 또는 거의 즉시 액세스 가능 (밀리초 단위)
@@ -66,8 +70,11 @@ Amazon S3 Glacier Deep Archive
 <img width="1140" alt="스크린샷 2024-07-09 오후 3 57 46" src="https://github.com/3sam5oh/webtoon-recommendation-service/assets/45275759/03a01df8-7d31-4aa9-8d29-0146e0fc19bd">
 <img width="1140" alt="스크린샷 2024-07-09 오후 3 58 10" src="https://github.com/3sam5oh/webtoon-recommendation-service/assets/45275759/19e7975b-f0f2-4bb4-b538-4dca29fe3577">
 
+<br><br>
 
-## LLM - Open AI / Ollama(Llama3 8B)
+***
+
+# LLM - Open AI / Ollama(Llama3 8B)
 ### Open AI
 - version: 4.0.0
 
