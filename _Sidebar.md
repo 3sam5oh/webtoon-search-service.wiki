@@ -4,9 +4,9 @@
   </ul>
 
 
-<h1>⚙️ Git</h1>
+<h1>⚙️ Ground Rule</h1>
 <details>
-  <summary>💬 Git Commit Messages (커밋 메시지)</summary>
+  <summary>💬 Git Commit Convention (커밋 메시지)</summary>
   <ul>
     <li><a href="#commit-structure">Commit Structure</a></li>
     <li><a href="#commit-types">Commit Types</a></li>
