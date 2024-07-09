@@ -3,4 +3,4 @@
 ## Directory Structure
 
 
-## Code Styling
+## Code Style
