@@ -13,7 +13,7 @@
 <!-- BE Resources Section -->
 # [🧰 BE Resources](BE-Resources)
 
-<!-- BE Convention Section -->
+<!-- BE Conventions Section -->
 # [🖥️ BE Convention](BE-Conv)
 - 📁 [Directory Structure](BE-Conv#Directory-Structure)
 - 🎨 [Code Styling](BE-Conv#Code-Style)
