@@ -30,7 +30,20 @@
 
 # Grafana, Prometheus
 
-# k6
+<br><br>
+
+***
+
+# Grafana k6
+
+- version: 0.52.x
+- CLI 도구로 설치해서 사용
+- Javasccript 사용
+
+[Grafana k6 공식 문서](https://grafana.com/docs/k6/latest/)
+
+### 의견
+- 사용 방법 스터디 필요
 
 <br><br>
 
@@ -81,7 +94,7 @@ Amazon S3 Glacier Deep Archive
 <img width="419" alt="스크린샷 2024-07-09 오후 5 13 53" src="https://github.com/3sam5oh/webtoon-recommendation-service/assets/45275759/feb9e4df-b708-406c-935f-8d24b41a2a87">
 
 ### 의견
-데이터 액세스가 잦지 않고 로그 파일 아카이빙 용도로 사용하기에 비용이 더 저렴한 Amazon S3 Glacier 사용이 적절할 듯 합니다.
+- 데이터 액세스가 잦지 않고 로그 파일 아카이빙 용도로 사용하기에 비용이 더 저렴한 Amazon S3 Glacier 사용이 적절할 듯 합니다.
 
 <br><br>
 
@@ -106,4 +119,4 @@ Amazon S3 Glacier Deep Archive
 <img width="1119" alt="스크린샷 2024-07-09 오후 2 46 21" src="https://github.com/3sam5oh/webtoon-recommendation-service/assets/45275759/d3df9e93-266f-4546-87bc-377f0df793a2">
 
 ### 의견
-프로젝트 진행 시 사용 token은 100만건으로 충분할 듯하여 5달러 지불하고 GPT 사용하는게 좋아보입니다.
+- 프로젝트 진행 시 사용 token은 100만건으로 충분할 듯하여 5달러 지불하고 GPT 사용하는게 좋아보입니다.
