@@ -22,6 +22,17 @@
 
 # Nginx
 
+- version: 1.27.0
+
+[Nginx 공식 문서](https://nginx.org/en/docs/)
+
+[Nginx Github](https://github.com/nginx/nginx)
+
+<br><br>
+
+***
+
+
 # Logstash / Fluent Bit
 ### Logstash
 
