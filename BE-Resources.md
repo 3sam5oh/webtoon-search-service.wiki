@@ -52,3 +52,5 @@
 <img width="647" alt="스크린샷 2024-07-09 오후 2 46 44" src="https://github.com/3sam5oh/webtoon-recommendation-service/assets/45275759/f41f3e77-a79d-4165-b97d-95e4fe062f3e">
 <img width="1119" alt="스크린샷 2024-07-09 오후 2 46 21" src="https://github.com/3sam5oh/webtoon-recommendation-service/assets/45275759/d3df9e93-266f-4546-87bc-377f0df793a2">
 
+### 의견
+프로젝트 진행 시 사용 token은 100만건으로 충분할 듯. 결론 5달러 지불하고 GPT 사용하는게 어떤지.
