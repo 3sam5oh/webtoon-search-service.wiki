@@ -1,9 +1,4 @@
 # ⚙️ Ground Rule
-## 목차
-- [📅 Collaboration](#-collaboration)
-- [💬 Git Commit Convention](#-git-commit-convention)
-- [🌿 Branching Strategy](#-branching-strategy)
-- [🔀 Pull Request Guidelines](#-pull-request-guidelines)
 
 ## 📅 collaboration
 우리 팀은 효율적인 협업을 위해 다음 도구들을 활용합니다
@@ -26,7 +21,7 @@
 > - 개발 환경 문서화
 > - 도입 기술 문서화 
 
-[맨 위로 ↑](#목차)
+[맨 위로 ↑](#Ground-Rule)
 
 ## 💬 Git Commit Convention
 ### Commit Structure
