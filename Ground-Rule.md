@@ -1,5 +1,5 @@
 # ⚙️ Ground Rule
-## collaboration
+## 📅 collaboration
 우리 팀은 효율적인 협업을 위해 다음 도구들을 활용합니다
 
 1. **GitHub Discussions:**
@@ -16,7 +16,7 @@
 > - 실시간 커뮤니케이션 및 빠른 의사결정
 > - 기술 지원 및 문제 해결을 위한 채널 운영
 
-## Git Commit Convention
+## 💬 Git Commit Convention
 ### Commit Structure
 커밋 메시지 작성 시 주의사항:
 > 1. 제목은 50자 이내로 제한
@@ -69,13 +69,34 @@ Closes #42, #45
 ```
 
 ### Commit Types
-[Commit Types에 대한 내용]
+| Type     | 설명                                                |
+|----------|-----------------------------------------------------|
+| feat     | 새로운 기능 추가                                    |
+| bug      | 버그 수정                                           |
+| docs     | 문서 수정                                           |
+| style    | 코드 포맷팅, 세미콜론 누락, 코드 변경이 없는 경우    |
+| refactor | 코드 리팩토링                                       |
+| test     | 테스트 코드, 리팩토링 테스트 코드 추가               |
+| chore    | 빌드 업무 수정, 패키지 매니저 수정                   |
+| question | 추가 정보 요청                                      |
+| wontfix  | 수정 하지 않은 이슈 (문제가 아니거나 당장 수정 불가) |
 
-## Branching Strategy
+각 커밋 타입의 의미:
+- `feat`: 새로운 기능 개발 관련 커밋
+- `bug`: 버그 수정 관련 커밋
+- `docs`: 문서 작성 및 수정 관련 커밋
+- `style`: 코드 스타일 혹은 포맷 등에 관한 커밋
+- `refactor`: 코드 리팩토링에 대한 커밋
+- `test`: 테스트 코드 수정에 대한 커밋
+- `chore`: 그 외 자잘한 수정에 대한 커밋 (빌드 스크립트 수정 등)
+- `question`: 프로젝트에 대한 질문 혹은 추가 정보 요청
+- `wontfix`: 수정하지 않기로 결정한 이슈에 대한 커밋
+
+## 🌿 Branching Strategy
 ### Git Flow
 [Git Flow에 대한 내용]
 
-## Pull Request Guidelines
+## 🔀 Pull Request Guidelines
 ### PR Writing Tips
 [PR Writing Tips에 대한 내용]
 
