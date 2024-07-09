@@ -34,7 +34,7 @@
 
 ## S3(with dependency)
 
-## Open AI / Ollama(Llama3 8B)
+## LLM - Open AI / Ollama(Llama3 8B)
 ### Open AI
 - version: 4.0.0
 
