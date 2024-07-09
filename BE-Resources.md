@@ -34,4 +34,4 @@
 
 ## S3(with dependency)
 
-## Open AI / Ollama
+## Open AI / Ollama(Llama3 8B)
