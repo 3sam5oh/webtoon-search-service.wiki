@@ -12,7 +12,6 @@
 - 🌿 Branching Strategy
   - [Github Flow](Ground-Rule#github-flow-전략)
 - 🔀 Pull Request (PR) Guidelines
-  - [PR Writing Tips](Ground-Rule#pr-writing-tips)
   - [Code Review Process](Ground-Rule#code-review-process)
   - [PR Template Example](Ground-Rule#pr-template-example)
 </details>
