@@ -1,38 +1,38 @@
 
-JAVA(JDK)
+## JAVA(JDK)
 
-Spring Boot
+## Spring Boot
 
-Lombok
+## Lombok
 
-MapStruct
+## MapStruct
 
-Spring Security
+## Spring Security
 
-JWT
+## JWT
 
-Sops
+## Sops
 
-DB MySQL
+## DB MySQL
 
-OpenSearch(with dependency)
+## OpenSearch(with dependency)
 
-Loki
+## Loki
 
-Redis / ElasticCache
+## Redis / ElasticCache
 
-Nginx
+## Nginx
 
-LogStash / Fluentbit
+## LogStash / Fluentbit
 
-Doker
+## Doker
 
-K8s
+## K8s
 
-Grafana, Prometheus
+## Grafana, Prometheus
 
-k6
+## k6
 
-S3(with dependency)
+## S3(with dependency)
 
-Open AI / Ollama
+## Open AI / Ollama
