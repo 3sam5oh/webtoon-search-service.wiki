@@ -1,10 +1,6 @@
 # ⚙️ Ground Rule
 
-## 목차
-- [📅 Planning](#planning)
-- [💬 Git Commit Convention](#git-commit-convention)
-- [🌿 Branching Strategy](#branching-strategy)
-- [🔀 Pull Request (PR) Guidelines](#pull-request-guidelines)
+
 
 ## Planning
 [계획 설계 및 공유 방식에 대한 내용]
