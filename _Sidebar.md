@@ -1,5 +1,9 @@
 <details>
-<summary> ⚙️ Ground Rule</summary>
+<summary>
+
+# ⚙️ Ground Rule
+
+</summary>
 
 - [📅 Planning](Ground-Rule#planning)
 - 💬 Git Commit Convention
@@ -11,7 +15,6 @@
   - [PR Writing Tips](Ground-Rule#pr-writing-tips)
   - [Code Review Process](Ground-Rule#code-review-process)
   - [PR Template Example](Ground-Rule#pr-template-example)
-
 </details>
 
 <h1> 📈 Backend Language Research </h1>
