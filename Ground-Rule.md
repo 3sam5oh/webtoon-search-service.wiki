@@ -22,7 +22,7 @@
 
 ## 💬 Git Commit Convention
 ### Commit Structure
-**커밋 메시지 작성 시 주의사항:**
+커밋 메시지 작성 시 주의사항
 1. 제목은 50자 이내로 제한
 2. 제목의 형식: \<type>(\<scope>) \<title>
     - _type과 scope는 반드시 영문 소문자로 작성_
@@ -39,7 +39,7 @@
 9. 여러 이슈 참조 시 쉼표로 구분 (예: "Closes #42, #45")
     - _본문과 이슈 참조 사이에는 빈 줄을 삽입하여 구분_
 
-#### 커밋 메시지 구조
+커밋 메시지 구조
 ```
 <type>(<scope>): <title>
 
@@ -48,7 +48,7 @@
 <footer>
 ```
 
-#### 예시(영문)
+예시(영문)
 ```
 feat(user) Implement createUser method
 
@@ -59,7 +59,7 @@ feat(user) Implement createUser method
 Related to #23
 ```
 
-#### 예시(한글)
+예시(한글)
 ```
 feat(user) CreateUser 메소드 구현
 
@@ -70,7 +70,7 @@ feat(user) CreateUser 메소드 구현
 Related to #23
 ```
 
-#### 예시(한글-영문 혼합)
+예시(한글-영문 혼합)
 ```
 feat(user) UpdateUser 메소드 성능 최적화
 
@@ -94,7 +94,7 @@ Closes #42, #45
 | question | 추가 정보 요청                                      |
 | wontfix  | 수정 하지 않은 이슈 (문제가 아니거나 당장 수정 불가) |
 
-### 각 커밋 타입의 의미
+각 커밋 타입의 의미
 - `feat`: 새로운 기능 개발 관련 커밋
 - `bug`: 버그 수정 관련 커밋
 - `docs`: 문서 작성 및 수정 관련 커밋
