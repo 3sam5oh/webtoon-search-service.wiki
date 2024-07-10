@@ -4,6 +4,7 @@
 
 [virtual threads](https://openjdk.org/jeps/444)<br>
 [jdk21 공식문서](https://openjdk.org/projects/jdk/21/)
+[다운로드](https://www.oracle.com/kr/java/technologies/downloads/#java21)
 
 사진은 어떻게 넣죠 ?ㅠ모르겠어여
 
