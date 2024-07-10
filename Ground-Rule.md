@@ -154,6 +154,9 @@ GitHub Flow는 간단하고 효과적인 브랜칭 전략으로, 지속적인 �
 3. 승인 및 병합:
    - 최소 3명의 승인이 있어야 병합이 가능합니다.
    - 모든 CI/CD 검사를 통과해야 합니다.
+
+![image](https://github.com/3sam5oh/webtoon-recommendation-service/assets/152199695/535d3760-3492-4178-a8c8-a936df2761e4)
+
 ### PR Template Example
 ```
 ## 개요
