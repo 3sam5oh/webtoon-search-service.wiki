@@ -44,6 +44,10 @@ jjwt-api-0.11.5
 
 
 # Sops
+version :  3.9.0
+[Sops](https://github.com/getsops/sops)
+
+
 
 # DB MySQL
 version : 8.0.33
