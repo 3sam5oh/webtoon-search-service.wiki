@@ -91,7 +91,11 @@ version : 8.0.33
 
 ***
 
-# Redis / ElasticCache
+# Redis
+
+- version: 7.2.5
+
+[Redis 공식 문서](https://redis.io/docs/latest/)
 
 <br><br>
 
