@@ -1,7 +1,90 @@
 # 🖥️ BE Convention
 ## 📁 Directory Structure
 
-### 전체 프로젝트 구조는 예시
+### 프로젝트 Hexagonal Architecture 예시
+```
+webtoon-recommendation-service/
+│
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── org/
+│       │       └── samsamohoh/
+│       │           └── projectname/
+│       │               ├── config/
+│       │               ├── domain/
+│       │               │   ├── model/
+│       │               │   └── exception/
+│       │               ├── application/
+│       │               │   ├── port/
+│       │               │   │   ├── in/
+│       │               │   │   └── out/
+│       │               │   ├── service/
+│       │               │   └── dto/
+│       │               ├── adapter/
+│       │               │   ├── in/
+│       │               │   │   └── web/
+│       │               │   └── out/
+│       │               │       ├── persistence/
+│       │               │       └── external/
+│       │               ├── common/
+│       │               │   ├── utils/
+│       │               │   └── constants/
+│       │               └── security/
+│       │                   ├── config/
+│       │                   ├── oauth2/
+│       │                   ├── jwt/
+│       │                   └── userdetails/
+│       └── resources/
+│
+├── .github/
+│   └── workflows/
+│
+├── docker/
+│
+├── k8s/
+│
+├── argocd/
+│
+├── monitoring/
+│   ├── prometheus/
+│   └── grafana/
+│
+├── terraform/
+│   └── modules/
+│
+├── scripts/
+│
+├── build.gradle
+├── settings.gradle
+└── gradlew
+```
+
+### 테스트 Hexagonal Architecture 예시
+```
+src/
+└── test/
+    ├── java/
+    │   └── org/
+    │       └── samsamohoh/
+    │           └── projectname/
+    │               ├── domain/
+    │               │   └── model/
+    │               ├── application/
+    │               │   └── service/
+    │               ├── adapter/
+    │               │   ├── in/
+    │               │   │   └── web/
+    │               │   └── out/
+    │               │       └── persistence/
+    │               ├── security/
+    │               │   ├── oauth2/
+    │               │   └── jwt/
+    │               └── integration/
+    └── resources/
+```
+
+### 헥사고널 아키텍처를 적용한 디렉토리 구조
 ```
 webtoon-recommendation-service/
 │
@@ -12,77 +95,93 @@ webtoon-recommendation-service/
 │       │       └── samsamohoh/
 │       │           └── webtoonrecommendation/
 │       │               ├── config/
+│       │               │   ├── AppConfig.java
+│       │               │   └── OpenSearchConfig.java
 │       │               ├── domain/
-│       │               │   ├── model/
+│       │               │   ├── webtoon/
+│       │               │   │   ├── Webtoon.java
+│       │               │   │   └── WebtoonRepository.java
+│       │               │   ├── user/
+│       │               │   │   ├── User.java
+│       │               │   │   └── UserRepository.java
 │       │               │   └── exception/
+│       │               │       ├── WebtoonNotFoundException.java
+│       │               │       └── UserNotFoundException.java
 │       │               ├── application/
-│       │               │   ├── port/
-│       │               │   ├── service/
-│       │               │   └── dto/
+│       │               │   ├── webtoon/
+│       │               │   │   ├── port/
+│       │               │   │   │   ├── in/
+│       │               │   │   │   │   ├── RecommendWebtoonUseCase.java
+│       │               │   │   │   │   └── SearchWebtoonUseCase.java
+│       │               │   │   │   └── out/
+│       │               │   │   │       └── WebtoonSearchPort.java
+│       │               │   │   ├── service/
+│       │               │   │   │   ├── WebtoonRecommendationService.java
+│       │               │   │   │   └── WebtoonSearchService.java
+│       │               │   │   └── dto/
+│       │               │   │       ├── WebtoonDTO.java
+│       │               │   │       └── WebtoonSearchDTO.java
+│       │               │   └── user/
+│       │               │       ├── port/
+│       │               │       │   ├── in/
+│       │               │       │   │   └── ManageUserUseCase.java
+│       │               │       │   └── out/
+│       │               │       │       └── UserPersistencePort.java
+│       │               │       ├── service/
+│       │               │       │   └── UserManagementService.java
+│       │               │       └── dto/
+│       │               │           └── UserDTO.java
 │       │               ├── adapter/
 │       │               │   ├── in/
 │       │               │   │   └── web/
+│       │               │   │       ├── v1/
+│       │               │   │       │   ├── webtoon/
+│       │               │   │       │   │   ├── WebtoonController.java
+│       │               │   │       │   │   └── WebtoonSearchController.java
+│       │               │   │       │   └── user/
+│       │               │   │       │       └── UserController.java
+│       │               │   │       └── v2/
+│       │               │   │           ├── webtoon/
+│       │               │   │           │   ├── WebtoonControllerV2.java
+│       │               │   │           │   └── WebtoonSearchControllerV2.java
+│       │               │   │           └── user/
+│       │               │   │               └── UserControllerV2.java
 │       │               │   └── out/
 │       │               │       ├── persistence/
-│       │               │       └── external/
-│       │               └── common/
-│       │                   ├── utils/
-│       │                   └── constants/
+│       │               │       │   ├── webtoon/
+│       │               │       │   │   └── JpaWebtoonRepository.java
+│       │               │       │   └── user/
+│       │               │       │       └── JpaUserRepository.java
+│       │               │       └── search/
+│       │               │           └── OpenSearchWebtoonRepository.java
+│       │               ├── common/
+│       │               │   ├── utils/
+│       │               │   │   ├── DateUtils.java
+│       │               │   │   └── StringUtils.java
+│       │               │   └── constants/
+│       │               │       └── AppConstants.java
+│       │               └── security/
+│       │                   ├── config/
+│       │                   │   └── SecurityConfig.java
+│       │                   ├── oauth2/
+│       │                   │   ├── CustomOAuth2UserService.java
+│       │                   │   └── OAuth2SuccessHandler.java
+│       │                   ├── jwt/
+│       │                   │   ├── JwtTokenProvider.java
+│       │                   │   └── JwtAuthenticationFilter.java
+│       │                   └── userdetails/
+│       │                       └── CustomUserDetailsService.java
 │       └── resources/
 │           ├── application.yml
 │           └── logback-spring.xml
 │
-├── .github/
-│   └── workflows/
-│       ├── ci.yml
-│       └── cd.yml
-│
-├── docker/
-│   ├── Dockerfile
-│   └── docker-compose.yml
-│
-├── k8s/
-│   ├── deployment.yaml
-│   ├── service.yaml
-│   ├── ingress.yaml
-│   └── configmap.yaml
-│
-├── argocd/
-│   └── argocd-app-config.yaml
-│
-├── monitoring/
-│   ├── prometheus/
-│   │   └── prometheus-config.yml
-│   └── grafana/
-│       ├── dashboards/
-│       │   └── webtoon-dashboard.json
-│       └── datasources/
-│           └── prometheus-datasource.yml
-│
-├── terraform/
-│   ├── main.tf
-│   ├── variables.tf
-│   ├── outputs.tf
-│   ├── backend.tf
-│   └── modules/
-│       ├── eks/
-│       │   └── ...
-│       └── rds/
-│           └── ...
-│
-├── scripts/
-│   ├── setup-environment.sh
-│   └── deploy.sh
-│
 ├── build.gradle
 ├── settings.gradle
-└── README.md
-
+└── gradlew
 ```
 
-### 테스트 코드의 구조 예시
+#### 테스트 구조
 ```
-
 src/
 └── test/
     ├── java/
@@ -90,136 +189,53 @@ src/
     │       └── samsamohoh/
     │           └── webtoonrecommendation/
     │               ├── domain/
-    │               │   ├── model/
-    │               │   │   ├── WebtoonTest.java
-    │               │   │   └── UserTest.java
-    │               │   └── exception/
-    │               │       ├── WebtoonNotFoundExceptionTest.java
-    │               │       └── UserNotFoundExceptionTest.java
+    │               │   ├── webtoon/
+    │               │   │   └── WebtoonTest.java
+    │               │   └── user/
+    │               │       └── UserTest.java
     │               ├── application/
-    │               │   ├── port/
-    │               │   │   ├── in/
-    │               │   │   │   ├── RecommendWebtoonUseCaseTest.java
-    │               │   │   │   └── ManageUserUseCaseTest.java
-    │               │   │   └── out/
-    │               │   │       ├── WebtoonSearchPortTest.java
-    │               │   │       └── UserDatabasePortTest.java
-    │               │   ├── service/
-    │               │   │   ├── RecommendWebtoonServiceTest.java
-    │               │   │   └── ManageUserServiceTest.java
-    │               │   └── dto/
-    │               │       ├── WebtoonDTOTest.java
-    │               │       └── UserDTOTest.java
+    │               │   ├── webtoon/
+    │               │   │   └── service/
+    │               │   │       ├── WebtoonRecommendationServiceTest.java
+    │               │   │       └── WebtoonSearchServiceTest.java
+    │               │   └── user/
+    │               │       └── service/
+    │               │           └── UserManagementServiceTest.java
     │               ├── adapter/
     │               │   ├── in/
     │               │   │   └── web/
-    │               │   │       ├── WebtoonControllerTest.java
-    │               │   │       └── UserControllerTest.java
+    │               │   │       ├── v1/
+    │               │   │       │   ├── webtoon/
+    │               │   │       │   │   ├── WebtoonControllerTest.java
+    │               │   │       │   │   └── WebtoonSearchControllerTest.java
+    │               │   │       │   └── user/
+    │               │   │       │       └── UserControllerTest.java
+    │               │   │       └── v2/
+    │               │   │           ├── webtoon/
+    │               │   │           │   ├── WebtoonControllerV2Test.java
+    │               │   │           │   └── WebtoonSearchControllerV2Test.java
+    │               │   │           └── user/
+    │               │   │               └── UserControllerV2Test.java
     │               │   └── out/
     │               │       ├── persistence/
-    │               │       │   ├── WebtoonRepositoryAdapterTest.java
-    │               │       │   └── UserRepositoryAdapterTest.java
-    │               │       └── external/
-    │               │           └── ExternalRecommendationServiceAdapterTest.java
-    │               ├── common/
-    │               │   └── utils/
-    │               │       ├── DateUtilsTest.java
-    │               │       └── StringUtilsTest.java
+    │               │       │   ├── webtoon/
+    │               │       │   │   └── JpaWebtoonRepositoryTest.java
+    │               │       │   └── user/
+    │               │       │       └── JpaUserRepositoryTest.java
+    │               │       └── search/
+    │               │           └── OpenSearchWebtoonRepositoryTest.java
+    │               ├── security/
+    │               │   ├── oauth2/
+    │               │   │   └── CustomOAuth2UserServiceTest.java
+    │               │   └── jwt/
+    │               │       └── JwtTokenProviderTest.java
     │               └── integration/
-    │                   ├── WebtoonRecommendationIntegrationTest.java
-    │                   └── UserManagementIntegrationTest.java
+    │                   ├── webtoon/
+    │                   │   ├── WebtoonRecommendationIntegrationTest.java
+    │                   │   └── WebtoonSearchIntegrationTest.java
+    │                   └── user/
+    │                       └── UserManagementIntegrationTest.java
     └── resources/
-        ├── application-test.yml
-        └── test-data.sql
-
+        └── application-test.yml
 ```
-
-### 헥사고널 아키텍처를 적용한 디렉토리 구조
-```
-
-webtoon-recommendation-service
-└── src
-    └── main
-        ├── java
-        │   └── com
-        │       └── yourcompany
-        │           └── webtoonrecommendation
-        │               ├── config
-        │               │   └── AppConfig.java
-        │               ├── domain
-        │               │   ├── model
-        │               │   │   ├── webtoon
-        │               │   │   │   ├── Webtoon.java
-        │               │   │   │   └── WebtoonRepository.java
-        │               │   │   └── user
-        │               │   │       ├── User.java
-        │               │   │       └── UserRepository.java
-        │               │   └── exception
-        │               │       ├── WebtoonNotFoundException.java
-        │               │       └── UserNotFoundException.java
-        │               ├── application
-        │               │   ├── webtoon
-        │               │   │   ├── dto
-        │               │   │   │   └── WebtoonDTO.java
-        │               │   │   ├── port
-        │               │   │   │   ├── in
-        │               │   │   │   │   └── RecommendWebtoonUseCase.java
-        │               │   │   │   └── out
-        │               │   │   │       └── WebtoonSearchPort.java
-        │               │   │   └── service
-        │               │   │       └── RecommendWebtoonService.java
-        │               │   └── user
-        │               │       ├── dto
-        │               │       │   └── UserDTO.java
-        │               │       ├── port
-        │               │       │   ├── in
-        │               │       │   │   └── ManageUserUseCase.java
-        │               │       │   └── out
-        │               │       │       └── UserDatabasePort.java
-        │               │       └── service
-        │               │           └── ManageUserService.java
-        │               ├── adapter
-        │               │   ├── in
-        │               │   │   └── web
-        │               │   │       ├── v1
-        │               │   │       │   ├── webtoon
-        │               │   │       │   │   └── WebtoonController.java
-        │               │   │       │   └── user
-        │               │   │       │       └── UserController.java
-        │               │   │       └── v2
-        │               │   │           ├── webtoon
-        │               │   │           │   └── WebtoonControllerV2.java
-        │               │   │           └── user
-        │               │   │               └── UserControllerV2.java
-        │               │   └── out
-        │               │       ├── persistence
-        │               │       │   ├── webtoon
-        │               │       │   │   └── JpaWebtoonRepository.java
-        │               │       │   └── user
-        │               │       │       └── JpaUserRepository.java
-        │               │       └── search
-        │               │           ├── ElasticSearchWebtoonRepository.java
-        │               │           └── ElasticSearchClientConfig.java
-        │               ├── common
-        │               │   ├── utils
-        │               │   │   ├── DateUtils.java
-        │               │   │   └── StringUtils.java
-        │               │   └── constants
-        │               │       └── AppConstants.java
-        │               ├── security
-        │               │   ├── oauth
-        │               │   │   ├── CustomOAuth2UserService.java
-        │               │   │   ├── OAuth2SuccessHandler.java
-        │               │   │   └── OAuth2FailureHandler.java
-        │               │   ├── config
-        │               │   │   └── SecurityConfig.java
-        │               │   └── util
-        │               │       └── JwtTokenProvider.java
-        │               └── Application.java
-        └── resources
-            ├── application.yml
-            └── logback-spring.xml
-
-```
-
 ## 🎨 Code Style
