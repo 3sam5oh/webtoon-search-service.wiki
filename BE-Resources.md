@@ -55,6 +55,8 @@ version : 8.0.33
 
 # OpenSearch(with dependency)
 
+[opensearch 2.6.0](https://opensearch.org/versions/opensearch-2-6-0.html)
+[client5 > 5.2.1](https://mvnrepository.com/artifact/org.apache.httpcomponents.client5/httpclient5/5.2.1)
 # Grafana Loki
 
 - version: 3.1.x
