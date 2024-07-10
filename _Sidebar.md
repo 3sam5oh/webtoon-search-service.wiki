@@ -20,3 +20,6 @@
 # [🖥️ BE Convention](BE-Conventions)
 - 📁 [Directory Structure](BE-Conventions#Directory-Structure)
 - 🎨 [Code Styling](BE-Conventions#Code-Style)
+
+<!-- Java Version Migration -->
+# [✈️ Java Verion 21](Migration-in-jdk-corretto-21)
