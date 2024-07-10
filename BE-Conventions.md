@@ -8,8 +8,8 @@ webtoon-recommendation-service/
 ├── src/
 │   └── main/
 │       ├── java/
-│       │   └── com/
-│       │       └── yourcompany/
+│       │   └── org/
+│       │       └── samsamohoh/
 │       │           └── webtoonrecommendation/
 │       │               ├── config/
 │       │               ├── domain/
@@ -86,8 +86,8 @@ webtoon-recommendation-service/
 src/
 └── test/
     ├── java/
-    │   └── com/
-    │       └── yourcompany/
+    │   └── org/
+    │       └── samsamohoh/
     │           └── webtoonrecommendation/
     │               ├── domain/
     │               │   ├── model/
@@ -131,6 +131,94 @@ src/
     └── resources/
         ├── application-test.yml
         └── test-data.sql
+
+```
+
+### 헥사고널 아키텍처를 적용한 디렉토리 구조
+```
+
+webtoon-recommendation-service
+└── src
+    └── main
+        ├── java
+        │   └── com
+        │       └── yourcompany
+        │           └── webtoonrecommendation
+        │               ├── config
+        │               │   └── AppConfig.java
+        │               ├── domain
+        │               │   ├── model
+        │               │   │   ├── webtoon
+        │               │   │   │   ├── Webtoon.java
+        │               │   │   │   └── WebtoonRepository.java
+        │               │   │   └── user
+        │               │   │       ├── User.java
+        │               │   │       └── UserRepository.java
+        │               │   └── exception
+        │               │       ├── WebtoonNotFoundException.java
+        │               │       └── UserNotFoundException.java
+        │               ├── application
+        │               │   ├── webtoon
+        │               │   │   ├── dto
+        │               │   │   │   └── WebtoonDTO.java
+        │               │   │   ├── port
+        │               │   │   │   ├── in
+        │               │   │   │   │   └── RecommendWebtoonUseCase.java
+        │               │   │   │   └── out
+        │               │   │   │       └── WebtoonSearchPort.java
+        │               │   │   └── service
+        │               │   │       └── RecommendWebtoonService.java
+        │               │   └── user
+        │               │       ├── dto
+        │               │       │   └── UserDTO.java
+        │               │       ├── port
+        │               │       │   ├── in
+        │               │       │   │   └── ManageUserUseCase.java
+        │               │       │   └── out
+        │               │       │       └── UserDatabasePort.java
+        │               │       └── service
+        │               │           └── ManageUserService.java
+        │               ├── adapter
+        │               │   ├── in
+        │               │   │   └── web
+        │               │   │       ├── v1
+        │               │   │       │   ├── webtoon
+        │               │   │       │   │   └── WebtoonController.java
+        │               │   │       │   └── user
+        │               │   │       │       └── UserController.java
+        │               │   │       └── v2
+        │               │   │           ├── webtoon
+        │               │   │           │   └── WebtoonControllerV2.java
+        │               │   │           └── user
+        │               │   │               └── UserControllerV2.java
+        │               │   └── out
+        │               │       ├── persistence
+        │               │       │   ├── webtoon
+        │               │       │   │   └── JpaWebtoonRepository.java
+        │               │       │   └── user
+        │               │       │       └── JpaUserRepository.java
+        │               │       └── search
+        │               │           ├── ElasticSearchWebtoonRepository.java
+        │               │           └── ElasticSearchClientConfig.java
+        │               ├── common
+        │               │   ├── utils
+        │               │   │   ├── DateUtils.java
+        │               │   │   └── StringUtils.java
+        │               │   └── constants
+        │               │       └── AppConstants.java
+        │               ├── security
+        │               │   ├── oauth
+        │               │   │   ├── CustomOAuth2UserService.java
+        │               │   │   ├── OAuth2SuccessHandler.java
+        │               │   │   └── OAuth2FailureHandler.java
+        │               │   ├── config
+        │               │   │   └── SecurityConfig.java
+        │               │   └── util
+        │               │       └── JwtTokenProvider.java
+        │               └── Application.java
+        └── resources
+            ├── application.yml
+            └── logback-spring.xml
 
 ```
 
