@@ -10,16 +10,25 @@
 
 jdk17을 굳이 쓸 이유가 없음...!
 
+<br><br>
+
+***
 
 # Spring Boot
 
 - version : 3.3.1
 
+<br><br>
+
+***
 
 # Lombok
 
 - version : 1.18.34
 
+<br><br>
+
+***
 
 # MapStruct
 
@@ -37,26 +46,42 @@ annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
 // Lombok과 함께 사용할 경우  )))lombok -> mapstruct 순으로
 annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.2.0'
 
+<br><br>
+
+***
 
 # JWT
 
 jjwt-api-0.11.5
 
+<br><br>
+
+***
 
 # Sops
 version :  3.9.0
 [Sops](https://github.com/getsops/sops)
 
+<br><br>
 
+***
 
 # DB MySQL
 version : 8.0.33
 
+<br><br>
+
+***
 
 # OpenSearch(with dependency)
 
 [opensearch 2.6.0](https://opensearch.org/versions/opensearch-2-6-0.html)
 [client5 > 5.2.1](https://mvnrepository.com/artifact/org.apache.httpcomponents.client5/httpclient5/5.2.1)
+
+<br><br>
+
+***
+
 # Grafana Loki
 
 - version: 3.1.x
