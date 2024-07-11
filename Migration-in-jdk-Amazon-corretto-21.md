@@ -89,16 +89,19 @@ java -jar build/libs/your-application-name.jar
 ```
 ./gradlew build --info
 ```
+<br>
 
 - 빌드 디버그
 ```
 ./gradlew build --debug
 ```
+<br>
 
 - Gradle 캐시 정리 및 의존성 새로고침
 ```
 gradlew clean --refresh-dependencies
 ```
+<br>
 
 - Grale 래퍼 버전 업데이트
 ```
