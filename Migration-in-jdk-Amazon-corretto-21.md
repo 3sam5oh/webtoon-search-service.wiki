@@ -13,7 +13,7 @@
 
 ![image](https://github.com/3sam5oh/webtoon-recommendation-service/assets/152199695/b800e06b-fca3-4253-83ac-d8b0cd1bae31)
   
-  - IntelliJ를 활용 하는 경우 (21 버전 선택 후, Amazon Corretto 21.0.3 Vender 선택)
+  - IntelliJ를 활용 하는 경우 (`21` 버전 선택 후, `Amazon Corretto 21.0.3` Vender 선택)
   
 ![image](https://github.com/3sam5oh/webtoon-recommendation-service/assets/152199695/724907cd-b109-4fd8-aaac-e5ade0ee22de)
 ![image](https://github.com/3sam5oh/webtoon-recommendation-service/assets/152199695/c16092d0-31be-48fe-8316-b3871e4d03b1)
@@ -32,7 +32,7 @@
     - `Project language level`이 `SDK default`로 설정되어 있는지 확인합니다.
 
 ## 4. Gradle Settings 열기
-  - 메뉴에서 File > Settings를 클릭합니다. (macOS의 경우 IntelliJ IDEA > Preferences)
+  - 메뉴에서 File > Settings를 클릭합니다. (macOS의 경우 IntelliJ IDEA > `Preferences`)
   - 좌측 메뉴에서 Build, Execution, Deployment > Build Tools > Gradle을 선택합니다.
   - Gradle JVM 드롭다운 메뉴에서 `Amazon Corretto 21.0.3`을 선택합니다 (Project SDK를 설정 했다면 디폴트 값을 선택해도 괜찮습니다).
 ![image](https://github.com/3sam5oh/webtoon-recommendation-service/assets/152199695/29f07c87-c66d-4ebe-b153-90be530a083d)
