@@ -48,6 +48,9 @@ Dockerhub : 생성된 docker image 배포
 일정 기간(현재 매일 00시 1회 예상)이 될 때마다 S3 Glacier에 장기 보관용 로그 전송  
 ```
 
+<img src="https://github.com/3sam5oh/webtoon-recommendation-service/assets/152199695/6ade5612-485b-474d-abb5-c98a7d6c756b" width="700" alt="mermaid-diagram-2024-07-11-190236">
+
+
 ```
 <Q>
 1. nginx의 위치가 맞는지?(Public인지 Private인지, LB 전/후) 
