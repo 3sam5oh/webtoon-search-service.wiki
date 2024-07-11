@@ -52,7 +52,7 @@ java {
 }
 ```
 
-  - (Load gradle 확인해 주세요 - 코끼리 이미지 클릭)
+  - _(`Load gradle` 확인해 주세요 - 코끼리 이미지 클릭)_
 ![image](https://github.com/3sam5oh/webtoon-recommendation-service/assets/152199695/bc3a3c3b-1d3c-43e1-94ab-1a084f9be4f9)
 
 6. 프로젝트 빌드 및 테스트
