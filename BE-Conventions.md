@@ -55,7 +55,7 @@ src/
                     │               └── UserPersistencePort.java
                     └── adapter/
                         ├── in/
-                        │   └── web/
+                        │   └── rest/
                         │       ├── dto/
                         │       │   ├── WebtoonDTO.java
                         │       │   └── UserDTO.java
