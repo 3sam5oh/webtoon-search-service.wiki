@@ -62,7 +62,7 @@ java {
 - 프론트와 벡엔드 프로젝트 함께 있는 경우 벡엔드 프로젝트의 루트 경로에 위치해야 합니다.
 ![image](https://github.com/3sam5oh/webtoon-recommendation-service/assets/152199695/842b98cd-f3ee-4449-b49a-8660801b7172)
 
-환경 변수가 잘 적용되었는지 확인하기 위해서 CMD (또는 Terminal) 에서 java --version, echo %JAVA_HOME% 명령어를 마이그레이션된 버전으로 출력되는지 확인해 주세요!
+환경 변수가 잘 적용되었는지 확인하기 위해서 CMD (또는 Terminal) 에서 `java --version`, `echo %JAVA_HOME%` 명령어를 마이그레이션된 버전으로 출력되는지 확인해 주세요!
 
 ```
 C:\Users\hi>java --version
