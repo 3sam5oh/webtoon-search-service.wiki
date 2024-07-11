@@ -78,3 +78,29 @@ C:\Program Files\ojdkbuild\java-21-openjdk-21.0.3
 
 C:\Users\hi>
 ```
+
+JAR 파일을 실행하여 애플리케이션 작동 여부를 확인 하고 싶을 시, jar 파일 빌드 명령어를 통해 확인 가능합니다.
+```
+java -jar build/libs/your-application-name.jar
+```
+
+## 그 외 도움이 될 수 있는 명령어
+- 빌드 과정 로그 
+```
+./gradlew build --info
+```
+
+- 빌드 디버그
+```
+./gradlew build --debug
+```
+
+- Gradle 캐시 정리 및 의존성 새로고침
+```
+gradlew clean --refresh-dependencies
+```
+
+- Grale 래퍼 버전 업데이트
+```
+.\gradlew wrapper --gradle-version 8.8
+```
