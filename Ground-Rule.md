@@ -36,12 +36,6 @@
 >     - _한글: 명사형으로 끝나도록 작성 (예: "기능 추가", "버그 수정")_
 > 5. 본문은 한글 또는 영문으로 작성 가능하며, 20자마다 줄바꿈 (적절 길이를 유지해 주세요!)
 > 6. 본문은 "어떻게"보다 "**무엇을**", "**왜**"에 초점을 맞춰 작성
-> 7. 이슈 참조는 다음 키워드를 사용하여 작성:
->     - _관련 이슈 언급 시: `Related to #issue`_
->     - _이슈 해결 시: `Closes #issue` 또는 `Fixes #issue`_
-> 9. 여러 이슈 참조 시 쉼표로 구분 (예: `Closes #42, #45`)
->     - _본문과 이슈 참조 사이에는 빈 줄을 삽입하여 구분_
-
 <br>
 
 
@@ -50,8 +44,6 @@
 <type>(<scope>): <title>
 
 <body>
-
-<footer>
 ```
 
 <br>
@@ -64,8 +56,6 @@ feat(user) Implement createUser method
 - Add createUser method in UserService
 - Implement input validation for user data
 - Create unit tests for createUser method
-
-Related to #23
 ```
 
 <br>
@@ -77,8 +67,6 @@ feat(user) CreateUser 메소드 구현
 - UserService에 createUser 메소드 추가
 - 사용자 데이터에 대한 입력 유효성 검사 구현
 - createUser 메소드에 대한 단위 테스트 작성
-
-Related to #23
 ```
 
 <br>
@@ -91,21 +79,19 @@ feat(user) UpdateUser 메소드 성능 최적화
 - Implement caching for frequently accessed user data
 - 데이터베이스 쿼리 최적화로 응답 시간 50% 단축
 - Add logging for tracking update operations
-
-Closes #42, #45
 ```
 
 ### Commit Types
-| Type     | 설명                                                |
+| Type     | 설명                                               |
 |----------|-----------------------------------------------------|
-| feat     | 새로운 기능 추가                                    |
-| bug      | 버그 수정                                           |
-| docs     | 문서 수정                                           |
-| style    | 코드 포맷팅, 세미콜론 누락, 코드 변경이 없는 경우    |
-| refactor | 코드 리팩토링                                       |
+| feat     | 새로운 기능 추가                                   |
+| bug      | 버그 수정                                          |
+| docs     | 문서 수정                                          |
+| style    | 코드 포맷팅, 세미콜론 누락, 코드 변경이 없는 경우     |
+| refactor | 코드 리팩토링                                      |
 | test     | 테스트 코드, 리팩토링 테스트 코드 추가               |
 | chore    | 빌드 업무 수정, 패키지 매니저 수정                   |
-| question | 추가 정보 요청                                      |
+| question | 추가 정보 요청                                     |
 | wontfix  | 수정 하지 않은 이슈 (문제가 아니거나 당장 수정 불가) |
 
 - 각 커밋 타입의 의미
@@ -152,19 +138,19 @@ GitHub Flow는 간단하고 효과적인 브랜칭 전략으로, 지속적인 �
    - 리뷰어는 건설적이고 구체적인 피드백을 제공합니다.
    - PR 작성자는 모든 피드백에 대해 응답하고, 필요한 경우 수정합니다.
 3. 승인 및 병합:
-   - 최소 3명의 승인이 있어야 병합이 가능합니다.
+   - 최소 2명의 승인이 있어야 병합이 가능합니다.
    - 모든 CI/CD 검사를 통과해야 합니다.
 
 ![image](https://github.com/3sam5oh/webtoon-recommendation-service/assets/152199695/535d3760-3492-4178-a8c8-a936df2761e4)
+
+4. PR에 관련된 이슈는 Development에서 추가합니다.
+
+![image](https://github.com/3sam5oh/webtoon-recommendation-service/assets/152199695/bbe7a73f-7875-4d6b-8c2f-67a9c2b0a05c)
 
 ### PR Template Example
 ```
 ## 개요
 <!---- 변경 사항 및 관련 이슈에 대해 간단하게 작성해주세요. 어떻게보다 무엇을 왜 수정했는지 설명해주세요. -->
-
-## 관련 이슈
-<!---- 아래와 같이 Issue Number 연결 꼭 해주세요! ---->
-<!---- Resolves: #(Issue Number) -->
 
 ## PR 유형
 어떤 변경 사항이 있나요?
