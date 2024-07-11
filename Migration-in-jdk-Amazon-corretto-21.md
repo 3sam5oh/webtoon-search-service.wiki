@@ -109,8 +109,9 @@ gradlew clean --refresh-dependencies
 ```
 <br>
 
-- Gradle 특정 버전 업데이트 & 최신
+- Gradle 현재 버전 확인 & 특정 버전 업데이트 & 최신
 ```
+.\gradlew --version
 .\gradlew wrapper --gradle-version [version]
 .\gradlew wrapper --gradle-version latest
 ```
