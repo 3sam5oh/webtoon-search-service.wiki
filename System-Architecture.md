@@ -4,12 +4,19 @@
 
 <br>
 
+## 시스템 아키텍쳐 예상 (HA 구성)
+![image](https://github.com/3sam5oh/webtoon-recommendation-service/assets/108782390/029ed32a-4b78-4fec-8ae0-f6f5a986b4fe)
+
+
+## 각 시스템 사용 목적
+
 ```
 <Public>
 IGW : 외부 인터넷과 VPC 연결 
 NLB : 차후 HA 구성을 적용하기 위한 LB 
 NGW : Private Subnet 에 있는 Grafana를 외부에서 접속하기 위한 게이트웨이
 nginx : TLS 인증서 처리, 차후 HA 구성을 적용하기 위한 ALB 역할 담당
+ArgoCD : Dockerhub의 이미지 변환 감지를 통한 CD 실행
 ```
 
 ```
@@ -27,7 +34,10 @@ OpenSearch : 액세스 로그 분석, 검색 기능을 지원하는 검색 엔�
 ```
 <VPC 영역외 서비스>
 S3 : 사용자 액세스 로그 파일 및 에러 로그 파일이 저장되는 저장소
-Ollama(또는 OpenAI) : AWS상에 올리기에는 최소 RAM 요구량이 많아서 로컬에서 실행, ngrok등을 사용해 외부에서 접근할 수 있도록 설정  
+Ollama(또는 OpenAI) : AWS상에 올리기에는 최소 RAM 요구량이 많아서 로컬에서 실행, ngrok등을 사용해 외부에서 접근할 수 있도록 설정
+Github : 개발 코드의 버전 관리 및 배포
+Github Action : 테스트코드 정상 동작 확인 및 CI 실행
+Dockerhub : 생성된 docker image 배포  
 ```
 
 ```
@@ -40,5 +50,5 @@ Ollama(또는 OpenAI) : AWS상에 올리기에는 최소 RAM 요구량이 많아
 
 ```
 <Q>
-1. nginx의 위치가 맞는지?(Public인지 Private인지 확인) 
+1. nginx의 위치가 맞는지?(Public인지 Private인지, LB 전/후) 
 ```
