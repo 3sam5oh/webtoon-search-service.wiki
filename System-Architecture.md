@@ -1,6 +1,6 @@
 ## 시스템 아키텍쳐 예상 (HA, 부하분산 구성 x) 
 
-![image](https://github.com/3sam5oh/webtoon-recommendation-service/assets/108782390/d76afd70-bb1e-4d38-b950-311289581a9f)
+![image](https://github.com/3sam5oh/webtoon-recommendation-service/assets/108782390/288edc48-dca9-4635-a4ab-bd9642bcf4a8)
 
 <br>
 
