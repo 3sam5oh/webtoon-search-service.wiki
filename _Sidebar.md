@@ -23,4 +23,4 @@
 
 <!-- Java Version Migration -->
 # [✈️ Java Verion 21](Migration-in-jdk-Amazon-corretto-21)
-- 🎨 [도움 되는 빌드 관련 명령어](Migration-in-jdk-Amazon-corretto-21#도움이-될-수-있는-빌드-관련-명령어)
+- 👀 [도움 되는 빌드 관련 명령어](Migration-in-jdk-Amazon-corretto-21#도움이-될-수-있는-빌드-관련-명령어)
