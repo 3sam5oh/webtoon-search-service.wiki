@@ -84,7 +84,7 @@ JAR 파일을 실행하여 애플리케이션 작동 여부를 확인 하고 싶
 java -jar build/libs/your-application-name.jar
 ```
 
-## 그 외 도움이 될 수 있는 명령어
+## 도움이 될 수 있는 빌드 관련 명령어
 - 빌드 과정 로그 
 ```
 ./gradlew build --info
