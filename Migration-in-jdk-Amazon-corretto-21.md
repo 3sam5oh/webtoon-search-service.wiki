@@ -27,20 +27,20 @@
     - 단축키 Ctrl + Alt + Shift + S를 눌러 Project Structure 창을 엽니다.
   - Project SDK 설정:
     - 좌측 메뉴에서 Project를 선택합니다.
-    - Project SDK 드롭다운 메뉴에서 Add SDK를 선택한 후 JDK를 선택합니다.
-    - Amazon Corretto 21.0.3이 설치된 경로를 선택하여 추가합니다.
-    - Project language level이 SDK default로 설정되어 있는지 확인합니다.
+    - Project SDK 드롭다운 메뉴에서 `Add SDK`를 선택한 후 JDK를 선택합니다.
+    - `Amazon Corretto 21.0.3`이 설치된 경로를 선택하여 추가합니다.
+    - `Project language level`이 `SDK default`로 설정되어 있는지 확인합니다.
 
 ## 4. Gradle Settings 열기
   - 메뉴에서 File > Settings를 클릭합니다. (macOS의 경우 IntelliJ IDEA > Preferences)
   - 좌측 메뉴에서 Build, Execution, Deployment > Build Tools > Gradle을 선택합니다.
-  - Gradle JVM 드롭다운 메뉴에서 Amazon Corretto 21.0.3을 선택합니다 (Project SDK를 설정 했다면 디폴트 값 선택도 괜찮습니다).
+  - Gradle JVM 드롭다운 메뉴에서 `Amazon Corretto 21.0.3`을 선택합니다 (Project SDK를 설정 했다면 디폴트 값을 선택해도 괜찮습니다).
 ![image](https://github.com/3sam5oh/webtoon-recommendation-service/assets/152199695/29f07c87-c66d-4ebe-b153-90be530a083d)
 
 
 ## 5. build.gradle 파일 수정
   - Java Toolchain 설정 변경
-    - build.gradle 파일을 열고 Java Toolchain 설정을 다음과 같이 변경합니다.
+    - `build.gradle` 파일을 열고 Java Toolchain 설정을 다음과 같이 변경합니다.
 ```
 java {
    toolchain {
@@ -59,7 +59,7 @@ java {
 ./gradlew clean build
 ```
 
-- 프론트와 벡엔드 프로젝트 함께 있는 경우 벡엔드 프로젝트의 루트 경로에 위치해야 합니다.
+- 프론트와 벡엔드 프로젝트 함께 있는 경우 벡엔드 프로젝트의 **`root`** 경로에 위치해야 합니다.
 ![image](https://github.com/3sam5oh/webtoon-recommendation-service/assets/152199695/842b98cd-f3ee-4449-b49a-8660801b7172)
 
 환경 변수가 잘 적용되었는지 확인하기 위해서 CMD (또는 Terminal) 에서 `java --version`, `echo %JAVA_HOME%` 명령어를 마이그레이션된 버전으로 출력되는지 확인해 주세요!
