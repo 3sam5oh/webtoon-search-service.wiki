@@ -5,7 +5,7 @@
 <br>
 
 ## 시스템 아키텍쳐 예상 (HA 구성)
-![image](https://github.com/3sam5oh/webtoon-recommendation-service/assets/108782390/029ed32a-4b78-4fec-8ae0-f6f5a986b4fe)
+![image](https://github.com/3sam5oh/webtoon-recommendation-service/assets/108782390/fcd99e9a-64a1-4ce1-8e45-1667d7ef8185)
 
 
 ## 각 시스템 사용 목적
