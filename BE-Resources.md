@@ -77,6 +77,7 @@ version : 8.0.33
 
 [opensearch 2.6.0](https://opensearch.org/versions/opensearch-2-6-0.html)
 [client5 > 5.2.1](https://mvnrepository.com/artifact/org.apache.httpcomponents.client5/httpclient5/5.2.1)
+[opensearch-java Client User Guide](https://github.com/opensearch-project/opensearch-java/blob/main/USER_GUIDE.md)
 
 <br><br>
 
