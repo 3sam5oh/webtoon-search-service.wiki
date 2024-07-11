@@ -103,7 +103,16 @@ gradlew clean --refresh-dependencies
 ```
 <br>
 
-- Grale 래퍼 버전 업데이트
+- Gradle 래퍼 버전 업데이트
 ```
 .\gradlew wrapper --gradle-version 8.8
 ```
+<br>
+
+- Gradle 특정 버전 업데이트 & 최신
+```
+.\gradlew wrapper --gradle-version [version]
+.\gradlew wrapper --gradle-version latest
+```
+
+[gradle version 확인을 위한 링크](https://gradle.org/releases/)
