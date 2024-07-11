@@ -1,6 +1,6 @@
 # ✈️ Migration in jdk Amazon corretto 21
 
-## 1. Amazon Corretto 21.0.3 다운로드 및 설치
+## 1. Amazon Corretto 21.0.3 다운로드 및 설치 (intellij 통해 다운로드를 할 시 2번부터 보시면됩니다.)
   - Amazon Corretto 다운로드
     - [Amazon Corretto 공식 웹사이트](https://docs.aws.amazon.com/corretto/latest/corretto-21-ug/downloads-list.html)에서 Amazon Corretto 21.0.3을 다운로드합니다.
     - 운영체제에 맞는 설치 파일을 선택하여 다운로드합니다.
