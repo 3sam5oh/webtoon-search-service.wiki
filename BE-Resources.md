@@ -2,7 +2,22 @@
 
 - version : jdk21
 
-[virtual threads](https://openjdk.org/jeps/444)<br>
+### [Sequenced Collection](https://openjdk.org/jeps/431)
+- sequenced collection 설명<br><br>
+1. [SequencedCollection](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/SequencedCollection.html)
+2. [SequencedSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/SequencedSet.html)
+3. [SequencedMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/SequencedMap.html)
+
+
+![sequencedcollectiondiagram20220216](https://github.com/user-attachments/assets/03b2d002-ab2c-4369-9f90-d7986b8bcd6c)
+
+<br><br><br><br><br>
+
+### [Virtual Threads](https://openjdk.org/jeps/444)<br>
+- 경량 스레드
+1. 
+
+<br><br>
 [jdk21 공식문서](https://openjdk.org/projects/jdk/21/)<br>
 [다운로드](https://www.oracle.com/kr/java/technologies/downloads/#java21)
 
