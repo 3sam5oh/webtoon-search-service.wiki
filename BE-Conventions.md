@@ -99,7 +99,7 @@ src/
                     │       └── SearchWebtoonService.java
                     ├── adapter/
                     │   ├── in/
-                    │   │   └── web/
+                    │   │   └── rest/
                     │   │       └── SearchWebtoonController.java
                     │   └── out/
                     │       ├── opensearch/
