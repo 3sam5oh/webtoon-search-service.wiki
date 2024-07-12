@@ -2,31 +2,42 @@
 
 - version : jdk21
 
-### [Sequenced Collection](https://openjdk.org/jeps/431)
-- sequenced collection 설명<br><br>
-1. [SequencedCollection](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/SequencedCollection.html)
-2. [SequencedSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/SequencedSet.html)
-3. [SequencedMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/SequencedMap.html)
+[jdk21 공식문서](https://openjdk.org/projects/jdk/21/)
+[다운로드](https://www.oracle.com/kr/java/technologies/downloads/#java21)
 
+### [Sequenced Collection](https://openjdk.org/jeps/431)
+- [SequencedCollection](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/SequencedCollection.html)
+이 인터페이스는 컬렉션의 양쪽 끝에 요소를 추가, 검색, 제거하는 메서드를 제공합니다.
+- [SequencedSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/SequencedSet.html)
+- [SequencedMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/SequencedMap.html)
+
+<br><br>
 
 ![sequencedcollectiondiagram20220216](https://github.com/user-attachments/assets/03b2d002-ab2c-4369-9f90-d7986b8bcd6c)
 
 <br><br><br><br><br>
 
-### [Virtual Threads](https://openjdk.org/jeps/444)<br>
-- 경량 스레드
-1. 
+### [Virtual Threads](https://openjdk.org/jeps/444) <br>
+가상 스레드는 시스템에 최소한의 오버헤드를 가하기 때문에 한 애플리케이션에 수천 개의 스레드를 가질 수 있습니다. 
+![다운로드](https://github.com/user-attachments/assets/a73482b6-385f-440c-87d8-5f27de70937e)
 
-<br><br>
-[jdk21 공식문서](https://openjdk.org/projects/jdk/21/)<br>
-[다운로드](https://www.oracle.com/kr/java/technologies/downloads/#java21)
+<br><br><br><br><br>
+### [Record Patterns](https://openjdk.org/jeps/440)
+- Type Pattern을 활용할수있도록
+### [Pattern Matching for Swithch](https://openjdk.org/jeps/441)
+- 예시
+![다운로드 (1)](https://github.com/user-attachments/assets/9581fa6e-1bf1-49f3-8a59-6f8db75b4eba)
+### [ZGC](https://openjdk.org/jeps/439)
 
+
+
+- [git링크](https://github.com/openjdk/jdk/blob/master/src/hotspot/share/gc/z/zPage.hpp) 
+- [Naver D2](https://d2.naver.com/helloworld/0128759)
 
 
 <br><br>
 
 ***
-
 # Spring Boot
 
 - version : 3.3.1
