@@ -94,6 +94,10 @@ version : 8.0.33
 
 [opensearch-java Client User Guide](https://github.com/opensearch-project/opensearch-java/blob/main/USER_GUIDE.md)
 
+[opensearch-starter](https://mvnrepository.com/artifact/org.opensearch.client/spring-data-opensearch-starter)
+
+오픈서치를 구현하는데 필요한 curd 레포지토리를 제공
+[spring-data-opensearch](https://github.com/opensearch-project/spring-data-opensearch)
 <br><br>
 
 ***
