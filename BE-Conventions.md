@@ -102,8 +102,10 @@ src/
                     │   │   └── web/
                     │   │       └── SearchWebtoonController.java
                     │   └── out/
+                    │       ├── opensearch/
+                    │       │   └── OpenSearchWebtoonRepository.java
                     │       └── persistence/
-                    │           └── OpenSearchWebtoonRepository.java
+                    │           └── JpaUserRepository.java  // 향후 구현
                     └── config/
                         └── OpenSearchConfig.java
 ```
