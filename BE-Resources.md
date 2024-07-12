@@ -28,11 +28,12 @@
 - 예시
 ![다운로드 (1)](https://github.com/user-attachments/assets/9581fa6e-1bf1-49f3-8a59-6f8db75b4eba)
 ### [ZGC](https://openjdk.org/jeps/439)
+- Garbage Collection
 
 
 
-- [git링크](https://github.com/openjdk/jdk/blob/master/src/hotspot/share/gc/z/zPage.hpp) 
-- [Naver D2](https://d2.naver.com/helloworld/0128759)
+[git링크](https://github.com/openjdk/jdk/blob/master/src/hotspot/share/gc/z/zPage.hpp) 
+[Naver D2](https://d2.naver.com/helloworld/0128759)
 
 
 <br><br>
