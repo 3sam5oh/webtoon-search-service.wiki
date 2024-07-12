@@ -88,9 +88,7 @@ src/
                 └── webtoonsearch/
                     ├── WebtoonSearchApplication.java
                     ├── domain/
-                    │   └── webtoon/
-                    │       ├── Webtoon.java
-                    │       └── WebtoonTitle.java
+                    │   └── SearchableWebtoon.java
                     ├── application/
                     │   ├── port/
                     │   │   ├── in/
