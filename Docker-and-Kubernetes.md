@@ -26,7 +26,7 @@ Docker 컨테이너는 커널을 제외한 나머지 부분만을 가지고 실�
   2. 시스템 구동에 있어서 같은 프로그램 혹은 의존성을 공유하지만 필요한 버전이 다를 수 있다. <br>
   ![image](https://github.com/user-attachments/assets/9f90cf06-44a9-480d-b0ea-f25976a9ea1f) <br>
   - App A와 App B가 모두 구동하는데 App C를 필요로 하지만, 필요로하는 버전이 다를 경우 <br>  
-![image](https://github.com/user-attachments/assets/c20238c5-3368-4fd4-81f5-3caa20bf55ba)
+![image](https://github.com/user-attachments/assets/0463f020-0a6a-4ed0-a09a-54e07ab2a7ca)
   - 1.0을 선택하면 B를 사용하지 못하고, 2.0을 선택하면 A를 사용하지 못한다. <br>
 ![image](https://github.com/user-attachments/assets/5740be39-4297-4a52-94ec-780f16c8c35e)
   - 이런 상황을 피하기위해 격리된 컨테이너에서 각자가 필요한 의존성을 확보하여 실행에 문제가 없게 할 수 있다.     
