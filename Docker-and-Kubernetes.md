@@ -3,7 +3,7 @@
 혹시 잘못되거나 추가되었으면 좋겠다 하는 부분이 있으면 자유롭게 수정해주시면 감사하겠습니다 !
 ```
 
-# Docker
+# 🐳 Docker
 
 ## 1. 개요
 ```
@@ -229,7 +229,7 @@ docker volume rm [volume name]
 ```
 
 
-# Docker-compose
+# 🐳 Docker-compose
 
 ## 1. 개요
 ```
@@ -255,7 +255,7 @@ docker-compose.yml 파일을 통해 사용할 이미지와 네트워크, 볼륨 
   도커 컴포즈에 정의되어 실행 중인 컨테이너 목록을 출력한다. 
 - 이외의 커맨드나 옵션들에 대해서는 [공식문서](https://docs.docker.com/compose/reference/)나 구글링을 통해서 찾아보기  
 
-# Kubernetes
+# 🧭 Kubernetes
 
 ## 1. 개요
 ```
