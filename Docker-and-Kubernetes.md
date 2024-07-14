@@ -229,7 +229,8 @@ docker-compose는 여러 개의 도커 컨테이너를 한 번에 정의하여 �
 docker-compose.yml 파일을 통해 사용할 이미지와 네트워크, 볼륨 등을 정의하여 다수의 컨테이너를 간단하게 배포 가능하게 해준다.  
 ```
 ## 2. 사용법
-- docker-compose.yml 파일을 정의한 뒤, `docker-compose -f [docker-compose.yml 경로] up [option]` 명령어를 통해 사용한다.
+- docker-compose.yml 파일을 정의한 뒤, `docker-compose -f [docker-compose.yml path] up [option]` 명령어를 통해 사용한다.
+  - 만약 `-f [docker-compose.yml path]` 옵션 없이 사용한다면 현재 디렉토리에 있는 docker-compose.yml파일을 사용하여 동작하며, 파일이 없을 경우 오류가 발생함
 - docker-compose.yml 파일의 이름은 변해서는 안되며, 하나의 폴더(디렉토리)에 하나의 docker-compose.yml 파일만이 존재해야한다.  
 - docker-compose.yml 파일 예시 
 ```
