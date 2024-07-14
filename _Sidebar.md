@@ -16,7 +16,7 @@
 <!-- BE Resources Section -->
 # [🧰 BE Resources](BE-Resources)
 
-<!-- BE Conventions Section -->
+<!-- Hexagonal Architecture Section -->
 # [🖥️ BE Convention](BE-Conventions)
 - 📁 [Directory Structure](BE-Conventions#Directory-Structure)
 - 🎨 [Code Styling](BE-Conventions#Code-Style)
