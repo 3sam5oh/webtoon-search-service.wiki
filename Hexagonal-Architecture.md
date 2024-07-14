@@ -87,34 +87,40 @@ src/
 <details>
 
 ```
-src/
-└── main/
-    └── java/
-        └── com/
-            └── samsamohoh/
-                └── webtoonsearch/
-                    ├── WebtoonSearchApplication.java
-                    ├── domain/
-                    │   └── SearchableWebtoon.java
-                    ├── application/
-                    │   ├── port/
-                    │   │   ├── in/
-                    │   │   │   └── SearchWebtoonUseCase.java
-                    │   │   └── out/
-                    │   │       └── LoadWebtoonPort.java
-                    │   └── service/
-                    │       └── SearchWebtoonService.java
-                    ├── adapter/
-                    │   ├── in/
-                    │   │   └── rest/
-                    │   │       └── SearchWebtoonController.java
-                    │   └── out/
-                    │       ├── opensearch/
-                    │       │   └── OpenSearchWebtoonRepository.java
-                    │       └── persistence/
-                    │           └── JpaUserRepository.java  // 향후 구현
-                    └── config/
-                        └── OpenSearchConfig.java
+webtoon-search/      // root 디렉토리
+├── src/
+│   └── main/
+│       └── java/
+│           └── com/
+│               └── samsamohoh/
+│                   └── webtoonsearch/
+│                       ├── WebtoonSearchApplication.java
+│                       ├── adapter/
+│                       │   ├── in/
+│                       │   │   └── rest/
+│                       │   │       ├── SearchWebtoonController.java     // controller
+│                       │   │       └── dto/
+│                       │   │           └── WebtoonSearchResponseDto.java
+│                       │   └── out/
+│                       │       ├── opensearch/
+│                       │       │   └── OpenSearchWebtoonRepository.java // 외부 db 연결
+│                       │       └── persistence/
+│                       │           └── JpaUserRepository.java        // 향후 구현을 위한 자리 표시
+│                       ├── application/
+│                       │   ├── domain/
+│                       │   │   ├── SearchableWebtoon.java            // Serivce layer 구현을 위한 action 정의
+│                       │   │   └── User.java                         // 향후 구현을 위한 자리 표시
+│                       │   ├── port/
+│                       │   │   ├── in/
+│                       │   │   │   └── SearchWebtoonUseCase.java     // interface 추상화
+│                       │   │   └── out/
+│                       │   │       └── LoadWebtoonPort.java          // interface 추상화
+│                       │   └── service/
+│                       │       └── SearchWebtoonService.java         // UseCase 구현 클래스
+│                       └── config/
+│                           └── OpenSearchConfig.java                 // 외부 설정
+├── build.gradle
+└── docker-compose.dev.yml       // local 개발용 opensearch image pull
 ```
 </details>
 
