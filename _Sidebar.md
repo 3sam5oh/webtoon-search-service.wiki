@@ -2,13 +2,13 @@
 # [⚙️ Ground Rule](Ground-Rule)
 - [🤝 Collaboration](Ground-Rule#-Collaboration)
 - 💬 Git Commit Convention
-  - [Commit Structure](Ground-Rule#Commit-Structure)
-  - [Commit Types](Ground-Rule#Commit-types)
+  - [Commit Structure](Ground-Rule#-Commit-Structure)
+  - [Commit Types](Ground-Rule#-Commit-types)
 - 🌿 Branching Strategy
-  - [Github Flow](Ground-Rule#Github-flow-전략)
+  - [Github Flow](Ground-Rule#-Github-flow-전략)
 - 🔀 Pull Request (PR) Guidelines
-  - [Code Review Process](Ground-Rule#Code-Review-Process)
-  - [PR Template Example](Ground-Rule#PR-Template-Example)
+  - [Code Review Process](Ground-Rule#-Code-Review-Process)
+  - [PR Template Example](Ground-Rule#-PR-Template-Example)
 
 <!-- System Architecture -->
 # [📐 System Architecture](System-Architecture)
