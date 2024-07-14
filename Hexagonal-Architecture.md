@@ -90,7 +90,7 @@ src/
 src/
 └── main/
     └── java/
-        └── org/
+        └── com/
             └── samsamohoh/
                 └── webtoonsearch/
                     ├── WebtoonSearchApplication.java
