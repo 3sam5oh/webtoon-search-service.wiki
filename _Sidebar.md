@@ -17,9 +17,9 @@
 # [🧰 BE Resources](BE-Resources)
 
 <!-- Hexagonal Architecture Section -->
-# [🖥️ BE Convention](BE-Conventions)
-- 📁 [Directory Structure](BE-Conventions#Directory-Structure)
-- 🎨 [Code Styling](BE-Conventions#Code-Style)
+# [🖥️ Hexagonal Architecuture](Hexagonal-Architecture)
+- 📁 [Directory Structure](Hexagonal-Architecture#Directory-Structure)
+- 🎨 [Code Styling](Hexagonal-Architecture#Code-Style)
 
 <!-- Java Version Migration -->
 # [✈️ Java Version 21 Migration](Migration-in-jdk-Amazon-corretto-21)
