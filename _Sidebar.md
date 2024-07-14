@@ -17,7 +17,7 @@
 # [🧰 BE Resources](BE-Resources)
 
 <!-- Hexagonal Architecture Section -->
-# [🖥️ Hexagonal Architecuture](Hexagonal-Architecture)
+# [🖥️ Hexagonal Architecture](Hexagonal-Architecture)
 - 📁 [Directory Structure](Hexagonal-Architecture#Directory-Structure)
 - 🎨 [Code Styling](Hexagonal-Architecture#Code-Style)
 
