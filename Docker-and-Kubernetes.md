@@ -345,16 +345,16 @@ spec:
 apiVeresion:
 kind:
 metadata:
-  name: (디프롤이먼트의 이름)
+  name: (등록할 Deployment의 이름)
 spec:
   selector:
     matchLabels: (셀렉터가 관리할 라벨 이름)
   replicas: (레플리카 설정 - 파드를 몇개 유지할 것인지)
-  template: (파드의 정보)
-    metadata: (파드의 이름, 라벨 단, 파드를 여러개 관리할 경우 이름은 거의 사용하지 않는다.)
+  template: (Pod의 정보)
+    metadata: (Pod의 이름, 라벨 단, Pod를 여러 개 관리할 경우 이름은 거의 사용하지 않는다.)
       labes: 
-        app: (파드의 라벨 - 위의 selector를 사용해서 라벨이 붙은 파드들을 관리할 수 있다.) 
-    spec: (파드의 스펙)
+        app: (Pod의 라벨 - 위의 selector를 사용해서 라벨이 붙은 파드들을 관리할 수 있다.) 
+    spec: (Pod의 스펙)
       containers:
       - name: (컨테이너 이름) 
         image: (컨테이너를 만들때 사용할 이미지)
@@ -362,9 +362,9 @@ spec:
         - containerPort: (컨테이너 내부에서 어떤 포트를 사용하고 있는지 정보) 
 
 /* 
-Deployment 매니페스트 파일에서 지정하는 containerPort 는 단순히 정보를 제공하는 역할이며
+Deployment manifest file에서 지정하는 containerPort 는 단순히 정보를 제공하는 역할이며
 주로 사람이 이해하기 쉽게 도와주는 역할을 한다. 실제 포트포워딩에 관련된 설정은 
-Service 매니페스트 파일에서 지정하게된다. 
+Service manifest file에서 지정하게된다. 
 */
 ```
 - Service Manifest file 기본 구조 <br>
@@ -379,7 +379,7 @@ spec:
   - port: (서비스 포트)
   - targetPort: (컨테이너 포트) 
   - protocol : (통신에 사용하는 프로토콜)
-  - nodePort: (워커 노드의 포트) 
+  - nodePort: (Worker node의 포트) 
   selector: (셀렉터 설정)
 
 /*
