@@ -26,7 +26,7 @@ Docker 컨테이너는 커널을 제외한 나머지 부분만을 가지고 실�
 ## 2. 키워드 
 - 핵심이 되는 키워드는 `격리`, `호환성`, `편의성` 이라고 이해함 <br>
 
-### 1) 격리
+#### 1) 격리
 - 컨테이너를 사용하는데 핵심이 되는 개념 `독립된 환경`
 - 독립된 환경을 사용하는 이유? 
   1. 사용하는 시스템 별로 필요 조건(다른 프로그램 혹은 의존성 등)이 다르다. 
@@ -39,24 +39,24 @@ Docker 컨테이너는 커널을 제외한 나머지 부분만을 가지고 실�
 ![image](https://github.com/user-attachments/assets/5740be39-4297-4a52-94ec-780f16c8c35e)
   - 이런 상황을 피하기위해 격리된 컨테이너에서 각자가 필요한 의존성을 확보하여 실행에 문제가 없게 할 수 있다.     
    
-### 2) 호환성
+#### 2) 호환성
 - Docker 이외에도 LXC, Solaris Zones, BSD Jail 같은 컨테이너 기술들이 존재하지만, 이런 기술들은 특정 OS(Solaris, FreeBSD)에서만 동작하기 때문에 <br>
 어느 OS에서든 사용할 수 있는 도커가 표준으로 채택되었다.
 
-### 3) 편의성 
+#### 3) 편의성 
 - 호환성과 마찬가지로 다른 컨테이너 플랫폼에 비해서 러닝커브가 낮아 쉽게 사용이 가능하고, <br>
 탄탄한 생태계를 바탕으로 많은 레퍼런스와 다양한 오픈 소스 및 상용 툴과의 통합을 지원한다(= 다양한 환경에서의 사용이 편하다).
 
 ## 3. 용어 
 도커 관련 기본적인 용어 정리
 
-### 1) Docker Image
+#### 1) Docker Image
 - Docker Image는 특정 시점의 어플리케이션/환경을 정의하는 R/O파일로서 어플리케이션 실행에 필요한 소스 코드, 라이브러리, 종속성 등을 포함하고 있다. 
 - 이미지는 읽기 전용 파일 이므로 변경이 불가능하고 이미지를 사용해 Container 생성시 R/W가 가능한 Container Layer를 만들어 쓰기 작업을 수행할 수 있다.
 - Layer관련 참고 : [참고1](https://stackoverflow.com/questions/31222377/what-are-docker-image-layers) [참고2](https://docs.docker.com/storage/storagedriver/)
 ![docker.docs](https://docs.docker.com/storage/storagedriver/images/container-layers.webp)
 
-### 2) Dockerfile 
+#### 2) Dockerfile 
 - Dockerfile 은 도커 이미지를 빌드하기 위한 설정 파일(스크립트)이다. 
 - Dockerfile 에 이미지 빌드를 위한 커맨드를 입력하면 build 시 파일에 기재된 순서대로 이미지를 빌드한다. 
 - Dockerfile 예시 (더 자세한 내용은 공식 문서나 [참고 블로그](https://wooono.tistory.com/123)를 살펴볼 것)
@@ -84,26 +84,26 @@ EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "/app.jar"]
 ```
 
-### 3) Container
+#### 3) Container
 - 컨테이너는 응용 프로그램이 서로 다른 컴퓨팅 환경에서 빠르고 안정적으로 실행되도록 코드와 모든 종속성을 패키지화하는 소프트웨어의 표준 단위이다.   
 - 소프트웨어를 주위 환경으로부터 격리하고 개발과 스테이징 간의 차이에도 불구하고 균일하게 작동하도록 보장
 - 변경된 container를 가지고 새로운 이미지를 만들 수 있다 (commit 커맨드)
 - 로컬 환경과 격리된 환경이기 때문에 로컬 테스트 환경에서 container에 접속하고자 할 때는 localhost가 아니라 실제 ip와 열어준 포트를 사용해서 접속해야 한다.  
 
-### 4) Registry
+#### 4) Registry
 - Docker Image가 저장되는 저장소. Docker hub 가 대표적인 public registry 이고, AWS ECR(Elastic Container Registry)도 레지스트리이다.  
 - ECR vs Dokcer hub?
   - AWS ECR의 가장 큰 장점은 IAM을 사용한 권한 관리. docker hub도 private/public 으로 제어가 가능하지만 세부적인 관리는 ECR이 우수하다.
   - 타 AWS 서비스와도 연계가 잘 되어있다는 것도 ECR의 장점이라 볼 수 있다. 
 
-### 5) Docker Volume
+#### 5) Docker Volume
 - 생성된 Docker container와 호스트 PC(또는 다른 Docker Container)간에 공유할 수 있는 저장 공간
 - 컨테이너는 가상화 기술을 기반으로 격리된 환경이기 때문에 작업한 데이터가 기본적으로 컨테이너 내부에서만 존재한다.
 - (= 컨테이너를 삭제하면 작업한 데이터도 같이 사라진다.)
 - 컨테이너가 삭제되더라도 작업한 `데이터를 유지`해서 다음 컨테이너 또는 호스트 OS와 `공유`하고 싶을 때 volume을 생성하여 마운트시킨다.
 - [참고 블로그](https://formulous.tistory.com/17)
 
-### 6) Docker Network
+#### 6) Docker Network
 - 격리된 Docker container 간에 통신을 하기 위한 논리적 네트워크
 - [참고 블로그](https://velog.io/@choidongkuen/%EC%84%9C%EB%B2%84-Docker-Network-%EC%97%90-%EB%8C%80%ED%95%B4)
 
@@ -111,7 +111,7 @@ ENTRYPOINT ["java", "-jar", "/app.jar"]
 도커 사용에 있어서 기본이 되는 커맨드들만 간단히 정리. <br>
 이외에 필요한 커맨드가 있으면 공식문서 또는 구글링을 통해서 찾자.
 
-### 1) Image 관련 커맨드
+#### 1) Image 관련 커맨드
 - **build** : Dockerfile 을 기반으로 도커 이미지를 생성한다. 
 ```
 docker build -t [image name:tag] [Dockerfile path]
@@ -136,7 +136,7 @@ docker rmi [image name:tag]
 docker images
 ```
 
-### 2) Container 관련 커맨드
+#### 2) Container 관련 커맨드
 - **run** : Docker iamge를 사용해 컨테이너를 만든다.<br>
 만약 보유중인 image가 없다면 registry에서 이미지를 pull해서 실행한다. 
 ```
@@ -187,7 +187,7 @@ docker exec [option] [container name] [command]
 docker exec -it [container name] [/bin/bash | /bash]
 - 실행 중인 컨테이너의 bash shell을 실행시키고 사용자에게 표시한다.
 ```
-### 3) Network 관련 커맨드 
+#### 3) Network 관련 커맨드 
 - **create** : 새로운 Docker Network를 생성한다. 
 ```
 docker network create [network name]
@@ -209,7 +209,7 @@ docker network inspect [network name]
 docker network rm [network name]
 ```
 
-### 4) Volume 관련 커맨드 
+#### 4) Volume 관련 커맨드 
 volume 은 connect명령어가 없다. 컨테이너를 생성할 때 -v또는 --mount 옵션을 사용해서 마운트 시킬 것. 
 - **create** : 새로운 볼륨을 생성한다. 
 ```
@@ -262,7 +262,7 @@ docker-compose.yml 파일을 통해 사용할 이미지와 네트워크, 볼륨 
 Kubernetese(k8s)는 컨테이너 오케스트레이션 도구로 다수의 컨테이너를 생성/삭제 해주고 컨테이너의 네트워크 및 관리를 자동화해주는 도구이다.
 ```
 ## 2. 키워드 
-### 1) Ochestration
+#### 1) Ochestration
 - k8s와 docker compose의 차이가 여기서 발생한다. 
 - docker compose는 다수의 컨테이너를 애드훅하게 생성/삭제 하는 반면 <br>
 k8s는 etcd에 등록된 manifest file을 기준으로 `이상적인 상태`를 기억, 해당 상태를 유지할 수 있도록 `자동`으로 `관리`해준다. 
@@ -270,13 +270,13 @@ k8s는 etcd에 등록된 manifest file을 기준으로 `이상적인 상태`를 
 
 ## 3. 용어 
 쿠버네티스 관련 기본적인 용어 정리
-### 1) Cluster
-### 2) Node
-### 3) Pod
-### 4) Service
-### 5) ReplicaSet
-### 6) Deployment
-### 7) Manifest file
+#### 1) Cluster
+#### 2) Node
+#### 3) Pod
+#### 4) Service
+#### 5) ReplicaSet
+#### 6) Deployment
+#### 7) Manifest file
 
 ## 4. 사용법
 
