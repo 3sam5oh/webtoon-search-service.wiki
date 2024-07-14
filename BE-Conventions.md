@@ -1,4 +1,4 @@
-# 🖥️ BE Convention
+# 🖥️ Hexagonal Architecture
 ## 📁 Directory Structure
 
 ### Hexagonal Architecture의 domain
