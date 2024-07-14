@@ -1,4 +1,4 @@
-## System Architecture  (no HA, no load balancing) 
+## System Architecture (Temp)  (no HA, no load balancing) 
 
 ![image](https://github.com/3sam5oh/webtoon-recommendation-service/assets/108782390/288edc48-dca9-4635-a4ab-bd9642bcf4a8)
 
