@@ -17,7 +17,7 @@
 # [🧰 BE Resources](BE-Resources)
 
 <!-- Hexagonal Architecture Section -->
-# [🖥️ Hexagonal Architecture](Hexagonal-Architecture)
+# <img src="https://github.com/user-attachments/assets/144bd638-d584-4c76-bf54-ac5e27971ea7" width="32" height="32" alt="Hexagonal Architecture"> [Hexagonal Architecture](Hexagonal-Architecture)
 - 📁 [Directory Structure](Hexagonal-Architecture#Directory-Structure)
 - 🎨 [Code Styling](Hexagonal-Architecture#Code-Style)
 
