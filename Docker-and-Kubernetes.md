@@ -109,7 +109,7 @@ ENTRYPOINT ["java", "-jar", "/app.jar"]
 
 ## 4. 사용법
 도커 사용에 있어서 기본이 되는 커맨드들만 간단히 정리. <br>
-이외에 필요한 커맨드가 있으면 공식문서 또는 구글링을 통해서 찾자.
+이외에 필요한 커맨드가 있으면 공식 문서 또는 구글링을 통해서 찾자.
 
 #### 1) Image 관련 커맨드
 - **build** : Dockerfile 을 기반으로 도커 이미지를 생성한다. 
@@ -253,7 +253,7 @@ docker-compose.yml 파일을 통해 사용할 이미지와 네트워크, 볼륨 
   파일에 정의되어있지만 정지 상태인 컨테이너들을 실행시킨다. up을 사용해도 무방함.
   - `docker compose ps` :
   도커 컴포즈에 정의되어 실행 중인 컨테이너 목록을 출력한다. 
-- 이외의 커맨드나 옵션들에 대해서는 [공식문서](https://docs.docker.com/compose/reference/)나 구글링을 통해서 찾아보기  
+- 이외의 커맨드나 옵션들에 대해서는 [공식 문서](https://docs.docker.com/compose/reference/)나 구글링을 통해서 찾아보기  
 
 # 🧭 Kubernetes
 
@@ -270,16 +270,170 @@ k8s는 etcd에 등록된 manifest file을 기준으로 `이상적인 상태`를 
 
 ## 3. 용어 
 쿠버네티스 관련 기본적인 용어 정리
-#### 1) Cluster
-#### 2) Node
+#### 1) Node
+- 물리적 서버 또는 가상화 서버 환경을 의미.(그냥 app이 동작할 컴퓨터 하나라고 이해하자) 
+- k8s는 기본적으로 다수의 노드 간 컨테이너 오케스트레이션을 목적으로 사용된다.
+- k8s는 두 종류의 노드를 가진다 : 1) Master Node 2) Worker Node
+
+![k8s cluster image](https://kubernetes.io/images/docs/components-of-kubernetes.svg)
+
+- Master Node : `Control Plane`이라고도 부르며 k8s 클러스터의 상태를 관리하고 조정하는 모든 컴포넌트를 포함하고 있다.<br>
+Worker Node와 달리 사용자가 직접적으로 접근할 일은 없고 `kubectl` 등의 명령어를 통해 클러스터를 관리한다.<br>\
+  - 컨트롤 플레인의 컴포넌트 : `kube-apiserver`, `kube-controller-manager`, `kube-scheduler`, `cloud-controller-manager`, `etcd` 
+    - **kube-apiserver** : 외부와 통신하는 프로세스, kubectl로부터 명령을 전달받아 실행한다.
+    - **kube-controller-manager** : 컨트롤러를 통합 관리, 실행한다.
+       - `controller` : 클러스터의 최적의 상태를 유지하기 위해 지속적으로 상태를 감시하고 이를 조정하는 역할을 하는 소프트웨어 루프 
+    - **kube-scheduler** : 파드를 워커 노드에 할당한다.
+    - **cloud-controller-manager** : 클라우드 서비스와 연동해 서비스를 생성한다.
+    - **etcd** : 클러스터 관련 정보 전반을 관리하는 데이터베이스. 
+  - `EKS` : AWS 환경에서 k8s클러스터를 관리해주는 일종의 Control Plane 역할을 하는 서비스이다.      
+- Worker Node : 실제 애플리케이션 워크로드가 실행되는 노드. 컨테이너화된 애플리케이션을 실행하는 주체이다.
+  - Worker node의 컴포넌트 : `kubelet`, `kube-proxy`
+    - 1. **kubelet** : 마스터 노드에 있는 kube-scheduler와 연동하며 워커 노드에 파드를 배치하고 실행한다. 또 실행 중인 파드의 상태를 정기적으로 모니터링하며 kube-scheduler에 통지한다.
+    - 2. **kube-proxy** : 네트워크 통신의 라우팅 메커니즘. 파드 간의 통신 및 로드 밸런싱을 담당한다. 
+
+#### 2) Cluster
+- Master Node(Control Plane)와 Worker Node로 구성된 환경을 우리는 Kubernetes Cluster라고 부른다.
+
 #### 3) Pod
+- Kubernetes에서 배포되고 관리되는 가장 작은 단위. `하나 이상의 컨테이너 + 볼륨 조합`을 파드라 한다.
+
 #### 4) Service
+- 다수의 파드를 이끄는 반장 역할이라고 이해. 
+- 하나의 서비스 아래에는 동일한 구성(동일한 이미지의 컨테이너 + 볼륨)의 파드들이 존재한다. 
+- 구성이 다른 파드는 별개의 서비스로 관리한다. 
+- `로드 밸런서`역할.  각 서비스는 자동적으로 고정된 IP주소(cluster ip) 를 부여 받으며, 이 주소로 들어오는 통신을 각 파드에 분배해서 처리한다.
+- 내부적으로는 여러 개의 파드가 있어도 밖에서는 하나의 IP 주소(cluster IP)만 볼 수 있으며, <br>
+이 주소로 접근하면 서비스가 통신을 적절히 분배해주는 구조다. 
+
+<!--이미지 넣기-->
+
+- 단, 서비스가 분배하는 통신은 한 워커 노드 안으로 국한된다. 여러 워커 노드간의 분배는 서비스가 아니라 상위 단에서 로드 밸런서나 Ingress가 담당함.
+- LB나 Ingress는 물리적 하드웨어이거나 master/worker node와 다른 node에서 동작하게 된다. 
+
+<!--이미지 넣기-->
+
 #### 5) ReplicaSet
-#### 6) Deployment
-#### 7) Manifest file
+- 서비스가 요청을 배분하는 반장이라면 레플리카셋은 `파드의 수를 관리`하는 반장.
+- 장애 등의 이유로 파드가 종료됐을 때, 모자라는 파드를 보충하거나 정의 파일에 정의된 파드의 수가 감소하면 그만큼 파드의 수를 실제로 감소시킨다.
+- `Replica` : ReplicaSet이 관리하는 동일한 구성의 파드를 의미한다. 
+
+#### 6) Manifest file
+- Manifest file은 `Kubernetes 리소스를 정의`하는 YAML 또는 JSON 형식의 파일. 
+- docker-compose.yml 과 다르게 파일명에 제약은 없지만 의미없는 이름을 붙이지 않도록 한다. (컨벤션 준수) 
+- k8s는 매니페스트 파일(정의 파일)에 기재된 내용에 따라 파드를 생성하고 관리한다. 
+- 매니페스트 파일의 내용을 쿠버네티스에 업로드하면 그 내용이 데이터베이스(etcd)에 등록되며, 클러스터 환경을 이 상태로 유지한다. 
+- 매니페스트 파일은 리소스(Pod, Deployment, Service, ReplicaSet...) 별로 따로 작성해줘야 하며 각각의 리소스 별로 별도의 파일을 만들거나 <br> 
+하나의 파일에서 구분선 (---)을 사용하여 여러 리소스의 설정을 하나의 파일로 정의할 수 있다.
+- 매니페스트 파일 주 항목 : 
+```
+apiVersion: 
+kind: 
+metadata:
+spec:
+
+/*
+1) apiVersion : API 그룹 및 버전, 그룹이나 버전은 변경될 수있으므로 공식 참조문서의 리소스 유형을 참조해서 만든다.
+2) kind : 리소스 유형(Deployment, Service, Pod, ReplicaSet..주로 사용하는 리소스는 Deployment와 Service이다) 
+3) metadata: 메타 데이터 (리소스의 이름이나  레이블등의 메타 데이터) 
+4) spec: 리소스 내용. 어떤 리소스를 만들것인가? 스펙에서 정의하는 항목은 리소스 유형에 따라 달라지므로 따로 정리할 것
+*/
+```
+- Deployment Manifest file 기본 구조 <br>
+어디까지나 기본이니 추가로 필요한 부분은 공식 문서나 구글링을 참고하자.  
+```
+apiVeresion:
+kind:
+metadata:
+  name: (디프롤이먼트의 이름)
+spec:
+  selector:
+    matchLabels: (셀렉터가 관리할 라벨 이름)
+  replicas: (레플리카 설정 - 파드를 몇개 유지할 것인지)
+  template: (파드의 정보)
+    metadata: (파드의 이름, 라벨 단, 파드를 여러개 관리할 경우 이름은 거의 사용하지 않는다.)
+      labes: 
+        app: (파드의 라벨 - 위의 selector를 사용해서 라벨이 붙은 파드들을 관리할 수 있다.) 
+    spec: (파드의 스펙)
+      containers:
+      - name: (컨테이너 이름) 
+        image: (컨테이너를 만들때 사용할 이미지)
+        ports:
+        - containerPort: (컨테이너 내부에서 어떤 포트를 사용하고 있는지 정보) 
+
+/* 
+Deployment 매니페스트 파일에서 지정하는 containerPort 는 단순히 정보를 제공하는 역할이며
+주로 사람이 이해하기 쉽게 도와주는 역할을 한다. 실제 포트포워딩에 관련된 설정은 
+Service 매니페스트 파일에서 지정하게된다. 
+*/
+```
+- Service Manifest file 기본 구조 <br>
+```
+apiVersion:
+kind: Service
+metadata:
+  name: (서비스 이름) 
+spec:
+  type: (서비스 유형 - 서비스의 종류를 말한다. 외부로부터 서비스에 어떤 유형의 IP 주소(또는 DNS)로 접근할지를 설정 
+  ports: 포트 설정 
+  - port: (서비스 포트)
+  - targetPort: (컨테이너 포트) 
+  - protocol : (통신에 사용하는 프로토콜)
+  - nodePort: (워커 노드의 포트) 
+  selector: (셀렉터 설정)
+
+/*
+서비스 유형 :
+1) ClusterIP : 클러스터 IP를 통해 서비스에 접근하도록 함(외부에서는 접근 안됨)
+2) NodePort: 워커 노드의 IP를 통해 서비스에 접근하도록 함 
+3) LoadBalancer : 로드 밸런서의 IP를 통해 서비스에 접근하도록 함 
+4) ExternalName : 파드에서 서비스를 통해 외부로 나가기 위한 설정
+*/
+```
 
 ## 4. 사용법
+쿠버네티스 사용에 있어서 기본이 되는 커맨드들만 간단히 정리. <br>
+이외에 필요한 커맨드가 있으면 공식 문서 또는 구글링을 통해서 찾자.
+- **apply** : manifest file을 사용하여 리소스를 생성하거나 업데이트한다.<br>
+주로 `-f`옵션과 함께 사용하여 특정 파일을 지정하여 사용하게 된다. 
+```
+kubectl apply -f [manifest file path]
+```
+
+- **get** : 지정한 리소스 목록을 나열한다. 
+```
+kubectl get nodes
+kubectl get services
+kubectl get deployments
+kubectl get pods 
+```
+
+- **logs** : Pod 의 로그를 출력한다. 
+```
+kubectl logs [pod name]
+```
+
+- **describe** : 리소스의 상세 정보를 출력한다. 
+```
+kubectl describe node [node name]
+kubectl describe service [service name]
+kubectl describe deployment [deployment name]
+kubectl describe pod [pod name]
+```
+
+- **rollout restart** : registry에 새로운 이미지가 등록되었을 때 새로운 이미지로 pod를 재실행한다.
+```
+kubectl rollout restart deployments [deployment name]
+```  
+
+- **delete** : 등록된 리소스를 제거한다. 
+```
+kubectl delete pods [pod name]
+kubectl delete deployments [deployment name]
+kubectl delete services [service name]
+```
 
 ---
 - 기본적인 참고
 [Docker document](https://docs.docker.com/guides/docker-overview/)
+[k8s document](https://kubernetes.io/ko/docs/home/)
