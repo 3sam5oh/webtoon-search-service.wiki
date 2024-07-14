@@ -1,14 +1,33 @@
-## 시스템 아키텍쳐 예상 (HA, 부하분산 구성 x) 
+## System Architecture  (no HA, no load balancing) 
 
 ![image](https://github.com/3sam5oh/webtoon-recommendation-service/assets/108782390/288edc48-dca9-4635-a4ab-bd9642bcf4a8)
 
 <br>
 
-## 시스템 아키텍쳐 예상 (HA 구성)
+## 0. System Architecture - Entire system
 ![image](https://github.com/3sam5oh/webtoon-recommendation-service/assets/108782390/fcd99e9a-64a1-4ce1-8e45-1667d7ef8185)
 
+## 1. System Architecture - System traffic architecture
+![image](https://github.com/user-attachments/assets/553f8360-9ab0-4055-a68e-3598745e02c2)
 
-## 각 시스템 사용 목적
+## 2. System Architecture - Data flow architecture
+### 2-1. Entire data flow
+![image](https://github.com/user-attachments/assets/bb68ccd7-57b5-4140-a5be-006e2afa38eb)
+
+### 2-2. Caching data flow (Spring ~ Caching ~ Opensearch)
+![image](https://github.com/user-attachments/assets/18b5eef0-6a3f-4513-be12-03fef7a8b1e7)
+
+## 3. System Architecture - Monitoring / Logging architecture
+### 3-1. Monitoring
+![image](https://github.com/user-attachments/assets/afa3106a-ebea-45bb-b378-f2cd493df5b1)
+
+### 3-2. Logging
+(추가 예정 - 어느 부분에서 로그를 취득할건지 결정 필요) 
+
+## 4. System Architecture - CICD architecture
+![image](https://github.com/user-attachments/assets/cefef8e5-758d-41ad-aad2-7f8498b9b6dd)
+
+## Purpose of use
 
 ```
 <Public>
