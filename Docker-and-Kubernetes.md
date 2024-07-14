@@ -43,15 +43,53 @@ Docker 컨테이너는 커널을 제외한 나머지 부분만을 가지고 실�
 도커 관련 기본적인 용어 정리
 
 ### 1) Docker Image
+- Docker Image는 특정 시점의 어플리케이션/환경을 정의하는 R/O파일로서 어플리케이션 실행에 필요한 소스 코드, 라이브러리, 종속성 등을 포함하고 있다. 
+- 이미지는 읽기 전용 파일 이므로 변경이 불가능하고 이미지를 사용해 Container 생성시 R/W가 가능한 Container Layer를 만들어 쓰기 작업을 수행할 수 있다.
+- Layer관련 참고 : [참고1](https://stackoverflow.com/questions/31222377/what-are-docker-image-layers) [참고2](https://docs.docker.com/storage/storagedriver/)
+![docker.docs](https://docs.docker.com/storage/storagedriver/images/container-layers.webp)
 
-### 2) Docker Container
+### 2) Dockerfile 
+- Dockerfile 은 도커 이미지를 빌드하기 위한 설정 파일(스크립트)이다. 
+- Dockerfile 에 이미지 빌드를 위한 커맨드를 입력하면 build 시 파일에 기재된 순서대로 이미지를 빌드한다. 
+- Dockerfile 예시 (더 자세한 내용은 공식 문서나 [참고 블로그](https://wooono.tistory.com/123)를 살펴볼 것)
+```
+FROM openjdk:17-alpine
 
-### 3) Registry
+# redis 및 tzdata 설치
+RUN apk add --no-cache redis tzdata
 
-### 4) Docker Volume
+# 타임존 설정
+ENV TZ=Asia/Seoul
+RUN cp /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 
-### 5) Docker Network
+# JAR 파일 복사
+COPY build/libs/*.jar app.jar
 
+# JASYPT_KEY ARG 및 ENV 설정
+ARG JASYPT_KEY
+ENV JASYPT_KEY=$JASYPT_KEY
+
+# 포트 노출 - 생성된 컨테이너에 열어줄 이미지를 정의
+EXPOSE 8080
+
+# 애플리케이션 실행 // ENTRYPOINT - 무조건적인 실행, CMD - 실행 시의 옵션에 따라 변경 가능
+ENTRYPOINT ["java", "-jar", "/app.jar"]
+```
+### 3) Container
+- 컨테이너는 응용 프로그램이 서로 다른 컴퓨팅 환경에서 빠르고 안정적으로 실행되도록 코드와 모든 종속성을 패키지화하는 소프트웨어의 표준 단위이다.   
+- 소프트웨어를 주위 환경으로부터 격리하고 개발과 스테이징 간의 차이에도 불구하고 균일하게 작동하도록 보장한다.
+
+### 4) Registry
+- 
+- 
+
+### 5) Docker Volume
+-
+- 
+
+### 6) Docker Network
+-
+-
 
 ## 4. 사용법
 도커 사용에 있어서 기본이 되는 커맨드들만 간단히 정리
@@ -100,12 +138,12 @@ k8s는 etcd에 등록된 manifest file을 기준으로 `이상적인 상태`를 
 
 ## 3. 용어 
 쿠버네티스 관련 기본적인 용어 정리
-### 1. Cluster
-### 2. Node
-### 3. Pod
-### 4. Service
-### 5. ReplicaSet
-### 6. Deployment
-### 7. Manifest file
+### 1) Cluster
+### 2) Node
+### 3) Pod
+### 4) Service
+### 5) ReplicaSet
+### 6) Deployment
+### 7) Manifest file
 
 ## 4. 사용법
