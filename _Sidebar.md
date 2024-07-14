@@ -18,8 +18,8 @@
 
 <!-- Hexagonal Architecture Section -->
 # [🔧 Hexagonal Architecture](Hexagonal-Architecture)
-- 📁 [Directory Structure](Hexagonal-Architecture#Directory-Structure)
-- 🎨 [Code Styling](Hexagonal-Architecture#Code-Style)
+- 📁 [Directory Structure](Hexagonal-Architecture#-directory-structure)
+- 🎨 [Code Style](Hexagonal-Architecture#-code-style)
 
 <!-- Java Version Migration -->
 # [✈️ Java Version 21 Migration](Migration-in-jdk-Amazon-corretto-21)
