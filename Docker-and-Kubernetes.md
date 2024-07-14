@@ -75,27 +75,150 @@ EXPOSE 8080
 # 애플리케이션 실행 // ENTRYPOINT - 무조건적인 실행, CMD - 실행 시의 옵션에 따라 변경 가능
 ENTRYPOINT ["java", "-jar", "/app.jar"]
 ```
+
 ### 3) Container
 - 컨테이너는 응용 프로그램이 서로 다른 컴퓨팅 환경에서 빠르고 안정적으로 실행되도록 코드와 모든 종속성을 패키지화하는 소프트웨어의 표준 단위이다.   
-- 소프트웨어를 주위 환경으로부터 격리하고 개발과 스테이징 간의 차이에도 불구하고 균일하게 작동하도록 보장한다.
+- 소프트웨어를 주위 환경으로부터 격리하고 개발과 스테이징 간의 차이에도 불구하고 균일하게 작동하도록 보장
+- 변경된 container를 가지고 새로운 이미지를 만들 수 있다 (commit 커맨드)
+- 로컬 환경과 격리된 환경이기 때문에 로컬 테스트 환경에서 container에 접속하고자 할 때는 localhost가 아니라 실제 ip와 열어준 포트를 사용해서 접속해야 한다.  
 
 ### 4) Registry
-- 
-- 
+- Docker Image가 저장되는 저장소. Docker hub 가 대표적인 public registry 이고, AWS ECR(Elastic Container Registry)도 레지스트리이다.  
+- ECR vs Dokcer hub?
+  - AWS ECR의 가장 큰 장점은 IAM을 사용한 권한 관리. docker hub도 private/public 으로 제어가 가능하지만 세부적인 관리는 ECR이 우수하다.
+  - 타 AWS 서비스와도 연계가 잘 되어있다는 것도 ECR의 장점이라 볼 수 있다. 
 
 ### 5) Docker Volume
--
-- 
+- 생성된 Docker container와 호스트 PC(또는 다른 Docker Container)간에 공유할 수 있는 저장 공간
+- 컨테이너는 가상화 기술을 기반으로 격리된 환경이기 때문에 작업한 데이터가 기본적으로 컨테이너 내부에서만 존재한다.
+- (= 컨테이너를 삭제하면 작업한 데이터도 같이 사라진다.)
+- 컨테이너가 삭제되더라도 작업한 `데이터를 유지`해서 다음 컨테이너 또는 호스트 OS와 `공유`하고 싶을 때 volume을 생성하여 마운트시킨다.
+- [참고 블로그](https://formulous.tistory.com/17)
 
 ### 6) Docker Network
--
--
+- 격리된 Docker container 간에 통신을 하기 위한 논리적 네트워크
+- [참고 블로그](https://velog.io/@choidongkuen/%EC%84%9C%EB%B2%84-Docker-Network-%EC%97%90-%EB%8C%80%ED%95%B4)
 
 ## 4. 사용법
-도커 사용에 있어서 기본이 되는 커맨드들만 간단히 정리
-
-
+도커 사용에 있어서 기본이 되는 커맨드들만 간단히 정리. <br>
 이외에 필요한 커맨드가 있으면 공식문서 또는 구글링을 통해서 찾자.
+
+### 1) Image 관련 커맨드
+- **build** : Dockerfile 을 기반으로 도커 이미지를 생성한다. 
+```
+docker build -t [image name:tag] [Dockerfile path]
+```
+- **push** : 보유한 Docker image를 registry에 올린다.<br>
+default로 Docker hub로 이미지를 업로드하고, ECR 등의 타 registry로 이미지를 올리고 싶은 경우에는 별도의 설정(AWS CLI, ECR 로그인 등)이 필요하다. 
+```
+docker push [image name:tag]
+```
+- **pull** : registry에 등록된 image를 로컬 서버로 받아온다.<br>
+push와 마찬가지로 Docker hub외의 registry에서 이미지를 받아올 때는 별도의 설정 후에 pull한다.<br>
+tag를 사용해 버전을 명시하지 않을 경우 `latest` 이미지를 받아온다. 
+```
+docker pull [image name:tag] 
+```
+- **rmi** : 로컬 환경에서 이미지를 삭제한다.
+```
+docker rmi [image name:tag]
+```
+- **images** : 로컬 환경에 보유중인 이미지 리스트를 조회한다. 
+```
+docker images
+```
+
+### 2) Container 관련 커맨드
+- **run** : Docker iamge를 사용해 컨테이너를 만든다.<br>
+만약 보유중인 image가 없다면 registry에서 이미지를 pull해서 실행한다. 
+```
+docker run [option] [image name:tag]
+
+// 주로 사용하는 옵션 조합 
+docker run -d --name [container name] [image name:tag]
+-d: 백그라운드에서 실행한다. 
+--name: 컨테이너 이름을 지정한다.
+
+// docker volume 마운트
+// 마운트 시에는 [volume name]의 내용으로 [container inner path] 내용이 덮어씌워지니 주의할 것
+docker run -d --name [container name] -v [volume name]:[container inner path] [image name:tag]
+```
+- **ps** : 현재 실행 중인 컨테이너 목록을 출력한다. 
+```
+// 실행 중인 컨테이너 목록 출력
+docker ps
+
+// 모든 컨테이너(중지 상태를 포함) 목록 출력
+docker ps -a
+```
+- **start** : 정지 상태인 컨테이너를 실행시킨다. 
+```
+docker start [container name]
+```
+- **stop** : 실행 중인 컨테이너를 정지 시킨다.
+```
+docker stop [container name]
+```
+- **restart** : 컨테이너를 재실작한다. 
+```
+docker restart [container name]
+```
+- **logs** : 컨테이너의 로그를 출력한다.
+```
+docker logs [container name]
+``` 
+- **rm** : 컨테이너를 삭제한다.
+```
+docker rm [container name]
+```
+- **exec** : 실행 중인 컨테이너에서 명령을 실행한다. 
+```
+docker exec [option] [container name] [command]
+
+// 자주 사용하는 조합 
+docker exec -it [container name] [/bin/bash | /bash]
+- 실행 중인 컨테이너의 bash shell을 실행시키고 사용자에게 표시한다.
+```
+### 3) Network 관련 커맨드 
+- **create** : 새로운 Docker Network를 생성한다. 
+```
+docker network create [network name]
+```
+- **connect** : 네트워크에 container를 연결시킨다. 
+```
+docker connect [network name] [container name]
+```
+- **ls** : 현재 존재하는 Docker Network 목록을 출력한다. 
+```
+docker network ls
+```
+- **inspect** : 네트워크 세부 정보를 출력한다. 
+```
+docker network inspect [network name]
+```
+- **rm** : 네트워크를 삭제한다. 
+```
+docker network rm [network name]
+```
+
+### 4) Volume 관련 커맨드 
+volume 은 connect명령어가 없다. 컨테이너를 생성할 때 -v또는 --mount 옵션을 사용해서 마운트 시킬 것. 
+- **create** : 새로운 볼륨을 생성한다. 
+```
+docker volume create [volume name]
+```
+- **ls** : 현재 존재하는 Docker volume 목록을 출력한다. 
+```
+docker volume ls
+```
+- **inspect** : 볼륨 세부 정보를 출력한다.
+```
+docker volume inspect [volume name]
+```
+- **rm** : 볼륨을 삭제한다. 
+```
+docker volume rm [volume name]
+```
 
 
 # Docker-compose
@@ -147,3 +270,7 @@ k8s는 etcd에 등록된 manifest file을 기준으로 `이상적인 상태`를 
 ### 7) Manifest file
 
 ## 4. 사용법
+
+---
+- 기본적인 참고
+[Docker document](https://docs.docker.com/guides/docker-overview/)
