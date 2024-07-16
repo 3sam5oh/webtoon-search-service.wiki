@@ -257,7 +257,7 @@ docker-compose.yml 파일을 통해 사용할 이미지와 네트워크, 볼륨 
 
 [맨 위로](https://github.com/3sam5oh/webtoon-recommendation-service/wiki/Docker-and-Kubernetes)
 
-# 🧭 Kubernetes
+# 🎡 Kubernetes
 
 ## 1. 개요
 ```
