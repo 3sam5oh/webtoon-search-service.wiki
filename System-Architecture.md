@@ -65,6 +65,10 @@ Dockerhub : 생성된 docker image 배포
 조회 메소드에 Aspect 를 사용하여 사용자 정보 및 검색 정보를 로컬 파일에 로깅 -> 
 일정 기간(현재 매일 00시 1회 예상)이 될 때마다 Logstash(또는 fluentbit)를 통해 Opensearch로 로그 전송 -> 
 일정 기간(현재 매일 00시 1회 예상)이 될 때마다 S3 Glacier에 장기 보관용 로그 전송  
+
+A : 흐름은 로컬 파일 -> fluentbit -> opensearch -> 이후 처리(s3저장이 필요하다면 이후에 추가할 수 도 있지만 별도의 서비스를 따로 만들어야 하니 현재는 추천 안함) 
+A2 : 액티브 로그 종류는 적당함 
+A3 : opensearch 로그 저장 주기는 한번 생각해보기 - 비용 문제로 실무만큼 자주는 못 올리더라도 하루 한 번은 결과 확인이 너무 힘들 것 같다. 적당한 주기를 찾아볼 것 (1시간?) 
 ```
 
 <img src="https://github.com/3sam5oh/webtoon-recommendation-service/assets/152199695/6ade5612-485b-474d-abb5-c98a7d6c756b" width="700" alt="mermaid-diagram-2024-07-11-190236">
@@ -72,5 +76,7 @@ Dockerhub : 생성된 docker image 배포
 
 ```
 <Q>
-1. nginx의 위치가 맞는지?(Public인지 Private인지, LB 전/후) 
+1. nginx의 위치가 맞는지?(Public인지 Private인지, LB 전/후)
+-> A: Public에 위치할 명확한 이유가 있으면 Public에 위치해도 됨. 그게 아니라면 Private로 넘길 것. 
+현재 아키텍쳐에서는 외부로부터의 트래픽을 NLB가 public에서 받아주고 있기 때문에 nginx까지 public에 위치할 필요는 없을 것 같음 
 ```
