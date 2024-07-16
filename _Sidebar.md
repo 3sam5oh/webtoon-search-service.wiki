@@ -29,8 +29,3 @@
 # [🐳 Docker & Kubernetes](Docker-and-Kubernetes)
 - 🐋 [Docker](Docker-and-Kubernetes#-Docker)
 - 🎡 [Kubernetes](Docker-and-Kubernetes#-Kubernetes)
-
-<!-- Prometheus / Grafana -->
-# [🔥 Prometheus & Grafana](Prometheus-and-Grafana)
-- 🔥  [Prometheus](Prometheus-and-Grafana#-Prometheus)
-- 🙈  [Grafana](Prometheus-and-Grafana#-Grafana)
