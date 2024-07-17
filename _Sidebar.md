@@ -16,8 +16,8 @@
 <!-- BE Resources Section -->
 # [🧰 BE Resources](BE-Resources)
 
-<!-- Hexagonal Architecture Section -->
-# [🔧 Hexagonal Architecture](Hexagonal-Architecture)
+<!-- Project Architecture Section -->
+# [🔧 Port & Adapter Architecture](Hexagonal-Architecture)
 - 📁 [Directory Structure](Hexagonal-Architecture#-directory-structure)
 - 🎨 [Code Style](Hexagonal-Architecture#-code-style)
 
