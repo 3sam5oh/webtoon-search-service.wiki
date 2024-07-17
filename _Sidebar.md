@@ -30,6 +30,8 @@
 - 🐋 [Docker](Docker-and-Kubernetes#-Docker)
 - 🎡 [Kubernetes](Docker-and-Kubernetes#-Kubernetes)
 
-<!-- Metric Design -->
-# [🎨 Metric Design](Metric-Design)
+<!-- Metrics Design -->
+# [🎨 Metrics Design](Metric-Design)
 - 🔎 [Metrics](Metric-Design#-Metric)
+- 💊 [Use/RED](Metric-Design#-USE-/-RED)
+- 📝 [Metrics Design](Metric-Design#-Metrics-Desing) 
