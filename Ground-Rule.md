@@ -60,6 +60,8 @@
 <type>(<scope>): <title>
 
 <body>
+
+<footer>
 ```
 
 <br>
@@ -72,6 +74,8 @@ feat(user) Implement createUser method
 - Add createUser method in UserService
 - Implement input validation for user data
 - Create unit tests for createUser method
+
+something if needed
 ```
 
 <br>
@@ -83,6 +87,8 @@ feat(user) CreateUser 메소드 구현
 - UserService에 createUser 메소드 추가
 - 사용자 데이터에 대한 입력 유효성 검사 구현
 - createUser 메소드에 대한 단위 테스트 작성
+
+추가 설명이 필요할 시 작성
 ```
 
 <br>
@@ -95,6 +101,8 @@ feat(user) UpdateUser 메소드 성능 최적화
 - Implement caching for frequently accessed user data
 - 데이터베이스 쿼리 최적화로 응답 시간 50% 단축
 - Add logging for tracking update operations
+
+추가 적인 설명이 필요하다면 작성
 ```
 
 ### Commit Types
