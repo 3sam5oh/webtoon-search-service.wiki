@@ -33,5 +33,5 @@
 <!-- Metrics Design -->
 # [🎨 Metrics Design](Metric-Design)
 - 🔎 [Metrics](Metric-Design#-Metric)
-- 💊 [Use/RED](Metric-Design#-USE-/-RED)
+- 💊 [USE/RED](Metric-Design#-USE-/-RED)
 - 📝 [Metrics Design](Metric-Design#-Metrics-Desing) 
