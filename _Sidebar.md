@@ -17,9 +17,9 @@
 # [🧰 BE Resources](BE-Resources)
 
 <!-- Project Architecture Section -->
-# [🔧 Port & Adapter Architecture](Hexagonal-Architecture)
-- 📁 [Directory Structure](Hexagonal-Architecture#-directory-structure)
-- 🎨 [Code Style](Hexagonal-Architecture#-code-style)
+# [🔧 Port & Adapter Architecture](Port-&-Adapter-Architecture)
+- 📁 [Directory Structure](Port-&-Adapter-Architecture#-directory-structure)
+- 🎨 [Code Style](Port-&-Adapter-Architecture#-code-style)
 
 <!-- Java Version Migration -->
 # [✈️ Java Version 21 Migration](Migration-in-jdk-Amazon-corretto-21)
