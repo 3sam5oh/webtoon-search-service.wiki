@@ -48,6 +48,7 @@ CPU 점유율은 낮은데 포화율이 높다? -> 스레드나 프로세스 분
 USE/RED 방법론을 참고해서 사용할 시스템에 적합한 메트릭 선정하기
 ```
 #### 모니터링 대상 시스템
+![image](https://github.com/user-attachments/assets/cf1941cd-d533-47c7-979b-9ed4698205c4)
 ![image](https://github.com/user-attachments/assets/4daafc64-d912-480d-bc49-81ae977c310c)
 - Backend App (Spring Actuator)
 - Frontend App (Node Exporter)
@@ -112,4 +113,10 @@ USE/RED 방법론을 참고해서 사용할 시스템에 적합한 메트릭 선
     "tomcat.sessions.rejected"
   ]
 }
+```
+
+```
+Q. CD과정도 모니터링이 필요한지?
+-> 실제 환경에서도 배포는 주로 사용자가 적은 야간에 진행할 거 같은데 
+이걸 모니터링하는게 의미가 있을지 모르겠음
 ```
