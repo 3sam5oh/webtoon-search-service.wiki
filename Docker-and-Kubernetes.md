@@ -352,7 +352,7 @@ spec:
   replicas: (레플리카 설정 - 파드를 몇개 유지할 것인지)
   template: (Pod의 정보)
     metadata: (Pod의 이름, 라벨 단, Pod를 여러 개 관리할 경우 이름은 거의 사용하지 않는다.)
-      labes: 
+      labels: 
         app: (Pod의 라벨 - 위의 selector를 사용해서 라벨이 붙은 파드들을 관리할 수 있다.) 
     spec: (Pod의 스펙)
       containers:
