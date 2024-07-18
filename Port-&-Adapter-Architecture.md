@@ -172,41 +172,36 @@ webtoon-search/
 <details>
 
 ```
-webtoon-search/
-├── src/
-│   └── main/
-│       ├── java/
-│       │   └── com/
-│       │       └── samsamohoh/
-│       │           └── webtoonsearch/
-│       │               ├── WebtoonSearchApplication.java
-│       │               ├── adapter/
-│       │               │   ├── in/
-│       │               │   │   └── web/
-│       │               │   │       ├── SearchWebtoonController.java
-│       │               │   │       └── vo/
-│       │               │   │           └── SearchWebtoonResponseVO.java
-│       │               │   └── out/
-│       │               │       └── persistence/
-│       │               │           ├── OpenSearchWebtoonAdapter.java
-│       │               │           ├── OpenSearchWebtoonRepository.java
-│       │               │           └── entity/
-│       │               │               └── SearchableWebtoonEntity.java
-│       │               └── application/
-│       │                   ├── domain/
-│       │                   │   └── SearchableWebtoon.java
-│       │                   ├── dto/
-│       │                   │   └── SearchWebtoonResultDTO.java
-│       │                   ├── port/
-│       │                   │   ├── in/
-│       │                   │   │   └── SearchWebtoonUseCase.java
-│       │                   │   └── out/
-│       │                   │       └── LoadWebtoonPort.java
-│       │                   └── service/
-│       │                       └── SearchWebtoonService.java
-│       └── resources/
-│           └── application.yml
-└── build.gradle
+com.samsamohoh.webtoonsearch
+├── adapter
+│   ├── web
+│   │   ├── SearchWebtoonController.java
+│   │   ├── WebSearchResponse.java
+│   ├── persistence
+│   │   ├── SearchPersistenceAdapter.java
+│   │   └── SearchWebtoonEntity.java
+│   ├── searchengine
+│   │   └── SearchEngineAdapter.java
+│   └── config
+│       └── SearchEngineConfig.java
+├── application
+│   ├── port
+│   │   ├── in
+│   │   │   ├── SearchWebtoonUseCase.java
+│   │   │   ├── SearchWebtoonCommand.java
+│   │   │   └── SearchWebtoonResult.java
+│   │   └── out
+│   │       ├── LoadWebtoonPort.java
+│   │       └── LoadWebtoonQuery.java
+│   │       └── LoadWebtoonResult.java
+│   └── service
+│       └── SearchWebtoonService.java
+├── domain
+│   └── SearchableWebtoon.java
+├── common
+│   ├── ApiResponse.java
+│   └── GlobalExceptionHandler.java
+└── WebtoonSearchApplication.java
 ```
 </details>
 
