@@ -167,5 +167,48 @@ webtoon-search/
 ```
 </details>
 
+### 헥사고널 아키텍처 코드 스타일을 고려한 개선 버전 3
+
+<details>
+
+```
+webtoon-search/
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com/
+│       │       └── samsamohoh/
+│       │           └── webtoonsearch/
+│       │               ├── WebtoonSearchApplication.java
+│       │               ├── adapter/
+│       │               │   ├── in/
+│       │               │   │   └── web/
+│       │               │   │       ├── SearchWebtoonController.java
+│       │               │   │       └── vo/
+│       │               │   │           └── SearchWebtoonResponseVO.java
+│       │               │   └── out/
+│       │               │       └── persistence/
+│       │               │           ├── OpenSearchWebtoonAdapter.java
+│       │               │           ├── OpenSearchWebtoonRepository.java
+│       │               │           └── entity/
+│       │               │               └── SearchableWebtoonEntity.java
+│       │               └── application/
+│       │                   ├── domain/
+│       │                   │   └── SearchableWebtoon.java
+│       │                   ├── dto/
+│       │                   │   └── SearchWebtoonResultDTO.java
+│       │                   ├── port/
+│       │                   │   ├── in/
+│       │                   │   │   └── SearchWebtoonUseCase.java
+│       │                   │   └── out/
+│       │                   │       └── LoadWebtoonPort.java
+│       │                   └── service/
+│       │                       └── SearchWebtoonService.java
+│       └── resources/
+│           └── application.yml
+└── build.gradle
+```
+</details>
+
 ## 🎨 Code Style
 - 추후 추가 예정
