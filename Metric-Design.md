@@ -116,6 +116,69 @@ USE/RED 방법론을 참고해서 사용할 시스템에 적합한 메트릭 선
 ```
 
 ```
+*Spring
+USE
+U
+(disk.total - disk.free) / disk.total ( (전체 용량 - 여유 용량) / 전체 용량)
+system.cpu.usage (전체 시스템 cpu 사용률)
+process.cpu.usage (프로세스 cpu 사용률) 
+(jvm.memory.max - jvm.memory.used) / jvm.memory.max (jvm 메모리 사용률)
+(executor.pool.size - executor.queue.remaining) / executor.pool.size (현재 풀 사용량)
+
+S
+(executor.pool.size - executor.queued) / executor.pool.size ( 스레드 풀의 포화 상태 )
+executor.queued (스레드 풀의 대기열에 현재 대기 중인 작업의 수) 
+jvm.gc.overhead
+
+E
+??기본 제공 merics중에서 에러 카운트 할만한 메트릭이 뭐가 있는지 
+
+
+RED
+R
+http.server.requests (총 HTTP 요청 수) 
+http.server.requests.active ( 현재 처리 중인 HTTP 요청 수 )
+-> 1분 단위로 끊어서 (총 HTTP 요청 - 현재 처리 중인 HTTP 요청) / 총 HTTP 요청 하면 
+요청이 얼마나 남아있는지를 알 수 있을 듯
+
+
+??
+
+D
+??
+
+
+Opensearch
+USE
+U
+CPU_Utilization (CPU 사용률) 
+Disk_Utilization (디스크 사용률) 
+Heap_Used / Heap_Maxed (메모리 사용률)
+IO_ReadThroughput (지난 5초간 디스크에서 읽어온 데이터 양)
+
+S
+(ThreadPool_TotalThreads - ThreadPool_ActiveThreads) / ThreadPool_TotalThreads
+(스레드 풀 잔여량) 
+
+E
+Paging_MajfltRate (초당 발생한 주요한 오류 수)
+Paging_MinfltRate (초당 발생한 마이너 오류 수)
+
+RED
+R
+HTTP_TotalRequest 
+HTTP_RequestDocs
+Disk_ServiceRate
+
+E
+ThreadPool_RejectedReqs(거부된  executions 수)
+
+D
+Disk_WaitTime( 지난 5초간 디스크 r/w 평균 응답시간)
+GC_Collection_Time
+```
+
+```
 Q. CD과정도 모니터링이 필요한지?
 -> 실제 환경에서도 배포는 주로 사용자가 적은 야간에 진행할 거 같은데 
 이걸 모니터링하는게 의미가 있을지 모르겠음
