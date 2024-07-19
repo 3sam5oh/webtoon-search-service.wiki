@@ -115,6 +115,12 @@ USE/RED 방법론을 참고해서 사용할 시스템에 적합한 메트릭 선
 }
 ```
 
+#### 디자인 된 메트릭
+
+- 1차
+
+<details>
+
 ```
 *Spring
 USE
@@ -177,6 +183,7 @@ D
 Disk_WaitTime( 지난 5초간 디스크 r/w 평균 응답시간)
 GC_Collection_Time
 ```
+</details>
 
 ```
 Q. CD과정도 모니터링이 필요한지?
