@@ -435,6 +435,14 @@ kubectl delete deployments [deployment name]
 kubectl delete services [service name]
 ```
 
+# Docker & k8s 관련 시행착오 
+### Docker Container root 권한
+```
+docker exec -it --user root [container name] [/bin/bash 등..] 
+``` 
+exec로 접근할 때 위 명령어로 접근하면 root로 exec접근이 됩니다. <br>
+이후 yum 등으로 필요한 패키지 다운로드 한 다음에 docker commit으로 새 이미지를 만들면 커스텀한 상태로 쓸 수 있습니다.
+
 ---
 - 기본적인 참고
 [Docker document](https://docs.docker.com/guides/docker-overview/)
