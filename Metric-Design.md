@@ -185,8 +185,107 @@ GC_Collection_Time
 ```
 </details>
 
+- 2차
+<details>
+
+- **전체 메트릭**
+
 ```
-Q. CD과정도 모니터링이 필요한지?
--> 실제 환경에서도 배포는 주로 사용자가 적은 야간에 진행할 거 같은데 
-이걸 모니터링하는게 의미가 있을지 모르겠음
+- Spring
+U
+(disk.total - disk.free) / disk.total ( (전체 용량 - 여유 용량) / 전체 용량)
+system.cpu.usage (전체 시스템 cpu 사용률) 
+(jvm.memory.max - jvm.memory.used) / jvm.memory.max (jvm 메모리 사용률)
+(executor.pool.size - executor.queue.remaining) / executor.pool.size (현재 풀 사용량)
+
+S
+(executor.pool.size - executor.queued) / executor.pool.size ( 스레드 풀의 포화 상태 )
+executor.queued (스레드 풀의 대기열에 현재 대기 중인 작업의 수) 
+jvm.gc.overhead
+
+RED
+R
+http.server.requests (총 HTTP 요청 수) 
+http.server.requests.active ( 현재 처리 중인 HTTP 요청 수 )
+search.request.count
+-> 1분 단위 (http.server.requests - http.server.requests.active) / http.server.requests
+
+E
+search.condition.null.count
+opensearch.connection.fail.count
+
+D
+search.request.duration
+search.opensearch.reply.duration
+
 ```
+
+- **Custom Metrics** <br>
+
+**search.request.count(controller)** <br>
+- 해당 어댑터(컨트롤러)로 들어온 전체 요청 수 확인
+- 핵심 비즈니스 로직 파악   
+
+- 출력 예시
+
+```
+# HELP search_request_count_total  
+# TYPE search_request_count_total counter
+search_request_count_total{application="webtoon-search",class="search-webtoon-controller",exception="IllegalArgumentException",method="searchWebtoon",result="failure"} 4.0
+search_request_count_total{application="webtoon-search",class="search-webtoon-controller",exception="none",method="searchWebtoon",result="success"} 3.0
+```
+
+**search.request.duration(controller)** <br>
+- 웹툰 검색 메소드의 response 까지의 반환 시간 확인
+- handler method ~ opensearch 까지의 전체적인 응답 시간 파악 
+- 여기서 문제가 없는데 전체 응답 시간이 길어지는 거면 톰캣 ~ Nginx ~ LB ~ Client 아키텍쳐의 문제를 의심해볼 수 있을 것
+
+- 출력 예시
+```
+# HELP search_request_duration_seconds duration until search webtoon list
+# TYPE search_request_duration_seconds summary
+search_request_duration_seconds_count{application="webtoon-search",class="com.samsamohoh.webtoonsearch.adapter.web.SearchWebtoonController",endpoint="/webtoons/search",exception="IllegalArgumentException",method="searchWebtoon"} 4
+search_request_duration_seconds_sum{application="webtoon-search",class="com.samsamohoh.webtoonsearch.adapter.web.SearchWebtoonController",endpoint="/webtoons/search",exception="IllegalArgumentException",method="searchWebtoon"} 7.155E-4
+search_request_duration_seconds_count{application="webtoon-search",class="com.samsamohoh.webtoonsearch.adapter.web.SearchWebtoonController",endpoint="/webtoons/search",exception="none",method="searchWebtoon"} 3
+search_request_duration_seconds_sum{application="webtoon-search",class="com.samsamohoh.webtoonsearch.adapter.web.SearchWebtoonController",endpoint="/webtoons/search",exception="none",method="searchWebtoon"} 0.1211729
+```
+
+**search.condition.null.count(service)** <br>
+- controller로부터 받아오는 검색어 객체가 null 또는 빈값을 가지고 있는지 확인
+- 프론트 단에서 1차적으로 처리하지 못한 케이스가 있을 경우 에러 반환 후 카운팅 
+- 의미 없는 메트릭일 가능성도 있음 (카운팅으로 어떤 효과를 얻을 수 있을지?)
+
+- 출력 예시
+```
+# HELP search_condition_null_count_total title is null
+# TYPE search_condition_null_count_total counter
+search_condition_null_count_total{application="webtoon-search",class="search-webtoon-service",endpoint="/webtoons/search",method="search-webtoons"} 4.0
+```
+
+**search.opensearch.reply.duration(adapter)** <br>
+- adapter ~ opensearch 간의 응답 시간 확인
+- 
+
+- 출력 예시
+```
+# HELP search_opensearch_reply_duration_seconds duration until opensearch reply
+# TYPE search_opensearch_reply_duration_seconds summary
+search_opensearch_reply_duration_seconds_count{application="webtoon-search",class="com.samsamohoh.webtoonsearch.adapter.searchengine.SearchEngineAdapter",endpoint="/webtoons/search",exception="none",method="loadWebtoons"} 3
+search_opensearch_reply_duration_seconds_sum{application="webtoon-search",class="com.samsamohoh.webtoonsearch.adapter.searchengine.SearchEngineAdapter",endpoint="/webtoons/search",exception="none",method="loadWebtoons"} 0.1199463
+# HELP search_opensearch_reply_duration_seconds_max duration until opensearch reply
+# TYPE search_opensearch_reply_duration_seconds_max gauge
+search_opensearch_reply_duration_seconds_max{application="webtoon-search",class="com.samsamohoh.webtoonsearch.adapter.searchengine.SearchEngineAdapter",endpoint="/webtoons/search",exception="none",method="loadWebtoons"} 0.0971084
+```
+
+**opensearch.connection.fail.count(adapter)** <br>
+- opensearch의 응답 실패 발생시 확인 
+- opensearch 응답 실패가 얼마나 자주 있었는지 카운팅
+- 횟수가 많으면 spring ~ opensearch 간의 네트워크 문제 또는 opensearch 자체의 문제 의심가능.
+
+- 출력 예시
+```
+# HELP opensearch_connection_fail_count_total metrics for opensearch connecting failure
+# TYPE opensearch_connection_fail_count_total counter
+opensearch_connection_fail_count_total{application="webtoon-search",class="search-engine-adapter",endpoint="/webtoons/search",method="load-webtoons"} 2.0
+```
+</details>
