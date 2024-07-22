@@ -192,39 +192,7 @@ GC_Collection_Time
 2. 사용자 정의 메트릭이 적절하게 적용되고 있는지 확인 필요 <br>
 3. 추가적인 메트릭이 어느 게 있을 수 있을지 확인 (향후 Redis 연결 시 Redis 응답 시간 / 접속 에러 관련 메트릭 추가 등) <br>
 
-- **전체 메트릭**
-
-```
-- Spring
-U
-(disk.total - disk.free) / disk.total ( (전체 용량 - 여유 용량) / 전체 용량)
-system.cpu.usage (전체 시스템 cpu 사용률) 
-(jvm.memory.max - jvm.memory.used) / jvm.memory.max (jvm 메모리 사용률)
-(executor.pool.size - executor.queue.remaining) / executor.pool.size (현재 풀 사용량)
-
-S
-(executor.pool.size - executor.queued) / executor.pool.size ( 스레드 풀의 포화 상태 )
-executor.queued (스레드 풀의 대기열에 현재 대기 중인 작업의 수) 
-jvm.gc.overhead
-
-RED
-R
-http.server.requests (총 HTTP 요청 수) 
-http.server.requests.active ( 현재 처리 중인 HTTP 요청 수 )
-search.request.count
--> 1분 단위 (http.server.requests - http.server.requests.active) / http.server.requests
-
-E
-search.condition.null.count
-opensearch.connection.fail.count
-
-D
-search.request.duration
-search.opensearch.reply.duration
-
-```
-
-- **Custom Metrics** <br>
+- **사용자 정의 메트릭** <br>
 
 **search.request.count(controller)** <br>
 - 해당 어댑터(컨트롤러)로 들어온 전체 요청 수 확인
