@@ -1,4 +1,3 @@
-# Metric Design
 ```
 Test Monitoring 관련으로 메트릭 디자인하면서 진행했던 내용 공유 
 ```
