@@ -61,56 +61,103 @@ USE/RED 방법론을 참고해서 사용할 시스템에 적합한 메트릭 선
 - Spring Acutator (http://localhost:8080/metrics)
 ```
 {
-  "names": [
-    "application.ready.time",
-    "application.started.time",
-    "disk.free",
-    "disk.total",
-    "executor.active",
-    "executor.completed",
-    "executor.pool.core",
-    "executor.pool.max",
-    "executor.pool.size",
-    "executor.queue.remaining",
-    "executor.queued",
-    "http.server.requests",
-    "http.server.requests.active",
-    "jvm.buffer.count",
-    "jvm.buffer.memory.used",
-    "jvm.buffer.total.capacity",
-    "jvm.classes.loaded",
-    "jvm.classes.unloaded",
-    "jvm.compilation.time",
-    "jvm.gc.live.data.size",
-    "jvm.gc.max.data.size",
-    "jvm.gc.memory.allocated",
-    "jvm.gc.memory.promoted",
-    "jvm.gc.overhead",
-    "jvm.gc.pause",
-    "jvm.info",
-    "jvm.memory.committed",
-    "jvm.memory.max",
-    "jvm.memory.usage.after.gc",
-    "jvm.memory.used",
-    "jvm.threads.daemon",
-    "jvm.threads.live",
-    "jvm.threads.peak",
-    "jvm.threads.started",
-    "jvm.threads.states",
-    "logback.events",
-    "process.cpu.time",
-    "process.cpu.usage",
-    "process.start.time",
-    "process.uptime",
-    "system.cpu.count",
-    "system.cpu.usage",
-    "tomcat.sessions.active.current",
-    "tomcat.sessions.active.max",
-    "tomcat.sessions.alive.max",
-    "tomcat.sessions.created",
-    "tomcat.sessions.expired",
-    "tomcat.sessions.rejected"
-  ]
+    "names": [
+    	# 애플리케이션이 실행되고 Ready 상태가 되기까지 걸린 시간
+        "application.ready.time",
+        # 애플리케이션이 시작되기 시작한 시간
+        "application.started.time",
+        # 디스크의 여유 공간
+        "disk.free",
+        # 디스크의 총 용량
+        "disk.total",
+        # 현재 활성화된 executor 작업의 수
+        "executor.active",
+        # 완료된 executor 작업의 수
+        "executor.completed",
+        # executor 풀의 핵심 크기
+        "executor.pool.core",
+        # executor 풀의 최대 크기
+        "executor.pool.max",
+        # executor 풀의 현재 크기
+        "executor.pool.size",
+        # executor 풀의 큐에 대기 중인 작업의 수
+        "executor.queue.remaining",
+        # 현재 executor 풀에 대기 중인 작업의 수
+        "executor.queued",
+        # 총 HTTP 서버 요청의 수
+        "http.server.requests",
+        # 현재 처리 중인 HTTP 서버 요청의 수
+        "http.server.requests.active",
+        # JVM 버퍼의 개수.
+        "jvm.buffer.count",
+        # 사용 중인 JVM 버퍼 메모리 양.
+        "jvm.buffer.memory.used",
+        # JVM 버퍼의 총 용량.
+        "jvm.buffer.total.capacity",
+        # 로드된 JVM 클래스의 수
+        "jvm.classes.loaded",
+        # 언로드된 JVM 클래스의 수
+        "jvm.classes.unloaded",
+        # JVM에서의 클래스 컴파일 시간
+        "jvm.compilation.time",
+        # GC(Garbage Collection) 중에 살아있는 객체의 크기
+        "jvm.gc.live.data.size",
+        # GC 중에 수집될 수 있는 최대 데이터 크기
+        "jvm.gc.max.data.size",
+        # GC로 할당된 메모리 양
+        "jvm.gc.memory.allocated",
+        # GC로 프로모션된 메모리 양
+        "jvm.gc.memory.promoted",
+        # GC 오버헤드.
+        "jvm.gc.overhead",
+        # GC 일시 정지 시간.
+        "jvm.gc.pause",
+        # JVM에 대한 일반적인 정보를 포함하는 문자열
+        "jvm.info",
+        # JVM이 할당한 메모리 중에 현재 커밋된(확보된) 메모리 양
+        "jvm.memory.committed",
+        # JVM이 최대로 사용할 수 있는 메모리 양
+        "jvm.memory.max",
+        # 가비지 컬렉션 후의 JVM 메모리 사용률
+        "jvm.memory.usage.after.gc",
+        # JVM이 현재 사용 중인 메모리 양
+        "jvm.memory.used",
+        # 현재 실행 중인 데몬(백그라운드) 스레드의 수
+        "jvm.threads.daemon",
+        # 현재 활성화된 스레드의 수
+        "jvm.threads.live",
+        # 애플리케이션이 실행되는 동안 최대로 활성화된 스레드의 수
+        "jvm.threads.peak",
+        # 애플리케이션이 실행되면서 시작된 총 스레드의 수
+        "jvm.threads.started",
+        # 현재 스레드의 상태를 나타내는 메트릭
+        "jvm.threads.states",
+        # Logback 로깅 이벤트의 총 수
+        #애플리케이션에서 로깅이 발생할 때마다 이 값이 증가
+        "logback.events",
+        # 현재 프로세스의 CPU 사용률
+        "process.cpu.usage",
+        # 프로세스가 시작된 시간
+        "process.start.time",
+        # 프로세스가 실행된 시간
+        "process.uptime",
+        # 시스템에서 사용 가능한 CPU 코어의 수
+        "system.cpu.count",
+        # 시스템 전체 CPU 사용률
+        "system.cpu.usage",
+        # 현재 활성화된 Tomcat 세션의 수
+        "tomcat.sessions.active.current",
+        # Tomcat 세션의 최대 활성화 수
+        "tomcat.sessions.active.max",
+        # 유효한 최대 Tomcat 세션 수
+        "tomcat.sessions.alive.max",
+        # 애플리케이션에서 생성된 총 Tomcat 세션 수
+        "tomcat.sessions.created",
+        # 만료된 Tomcat 세션의 총 수
+        "tomcat.sessions.expired",
+        # 거부된 Tomcat 세션의 총 수
+        "tomcat.sessions.rejected"
+    ]
 }
 ```
 
@@ -192,8 +239,6 @@ GC_Collection_Time
 2. 사용자 정의 메트릭이 적절하게 적용되고 있는지 확인 필요 <br>
 3. 추가적인 메트릭이 어느 게 있을 수 있을지 확인 (향후 Redis 연결 시 Redis 응답 시간 / 접속 에러 관련 메트릭 추가 등) <br>
 
-- **사용자 정의 메트릭** <br>
-
 **search.request.count(controller)** <br>
 - 해당 어댑터(컨트롤러)로 들어온 전체 요청 수 확인
 - 핵심 비즈니스 로직 파악   
@@ -223,7 +268,7 @@ search_request_duration_seconds_sum{application="webtoon-search",class="com.sams
 ```
 
 **search.condition.null.count(service)** <br>
-- controller로부터 받아오는 검색어 객체가 null 또는 빈값을 가지고 있는지 확인
+- controller로부터 받아오는 검색어 객체가 null 또는 빈 값을 가지고 있는지 확인
 - 프론트 단에서 1차적으로 처리하지 못한 케이스가 있을 경우 에러 반환 후 카운팅 
 - 의미 없는 메트릭일 가능성도 있음 (카운팅으로 어떤 효과를 얻을 수 있을지?)
 
