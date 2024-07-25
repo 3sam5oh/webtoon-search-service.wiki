@@ -10,7 +10,7 @@
 
 <br>
 
-### Load Test 수행 이유
+## Load Test 수행 이유
 항목 | 설명
 :--: | --
 **성능 병목점 파악** | 시스템이 높은 트래픽에서 성능 저하를 일으키는 부분을 발견할 수 있다
@@ -20,7 +20,7 @@
 
 <br>
 
-### Load Test의 주요 개념
+## Load Test의 주요 개념
 항목 | 설명
 :--: | --
 **Virtual Users (가상 사용자)** | 테스트 시 실제 사용자처럼 시스템에 접근하는 시뮬레이션된 사용자들
@@ -31,7 +31,7 @@
 
 <br>
 
-### Load Test 진행 시 확인해야 할 주요 사항
+## Load Test 진행 시 확인해야 할 주요 사항
 1. **응답 시간(Response Time)**:
 ```
 - 각 요청의 응답 시간
@@ -79,7 +79,7 @@
 
 <br>
 
-### Load Test Types
+## Load Test Types
 ![chart-load-test-types-overview](https://github.com/user-attachments/assets/c1eb53a9-2b80-4321-8a83-96071757c938)
 
 항목 | 설명 | VUs/처리량 | 기간 | 시기
@@ -93,7 +93,7 @@
 
 <br>
 
-### K6 사용 예시
+## K6 사용 예시
 **1. K6 설치**
 - [K6 설치 방법](https://grafana.com/docs/k6/latest/set-up/install-k6/)
 
