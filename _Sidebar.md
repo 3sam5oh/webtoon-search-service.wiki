@@ -40,4 +40,4 @@
 # [🍳 OpenSearch](OpenSearch)
 
 <!-- Load Test (with K6) -->
-# [Load Test (with K6)](Load Test (with K6))
+# [Load Test (with K6)](Load-Test-(with-K6))
