@@ -34,4 +34,7 @@
 # [🎨 Metrics Design](Metric-Design)
 - 🔎 [Metrics](Metric-Design#-Metric)
 - 💊 [USE/RED](Metric-Design#-USE-/-RED)
-- 📝 [Metrics Design](Metric-Design#-Metrics-Desing) 
+- 📝 [Metrics Design](Metric-Design#-Metrics-Desing)
+
+<!-- OpenSearch Section -->
+# [🍳 OpenSearch](OpenSearch)
