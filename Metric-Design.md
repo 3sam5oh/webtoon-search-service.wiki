@@ -57,8 +57,10 @@ USE/RED 방법론을 참고해서 사용할 시스템에 적합한 메트릭 선
 - Redis (Redis Exporter)
 - Node: Springboot, Vue.js 등의 동작하는 WorkerNode 모니터링 (Node Exporter)
 
-#### 시스템 별 기본 제공 메트릭
-- Spring Acutator (http://localhost:8080/metrics)
+#### Spring Actuator 기본 제공 메트릭
+
+- http://localhost:8080/metrics
+
 ```
 {
     "names": [
@@ -163,7 +165,7 @@ USE/RED 방법론을 참고해서 사용할 시스템에 적합한 메트릭 선
 
 #### 디자인 된 메트릭
 
-- 1차
+- **1차**
 
 <details>
 1. 전체적으로 확인할 메트릭 목록 체크 <br>
@@ -233,7 +235,7 @@ GC_Collection_Time
 ```
 </details>
 
-- 2차
+- **2차**
 <details>
 1. opensearch를 제외한 springboot 메트릭으로 범위 축소 (필요한 경우 타 아키텍쳐 메트릭 수집도 추가) <br>
 2. 사용자 정의 메트릭이 적절하게 적용되고 있는지 확인 필요 <br>
