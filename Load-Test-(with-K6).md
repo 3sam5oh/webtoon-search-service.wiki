@@ -1,4 +1,4 @@
-[**K6 documentation**](https://grafana.com/docs/k6/latest/)
+[**K6 공식문서**](https://grafana.com/docs/k6/latest/)
 
 
 ***
@@ -91,8 +91,104 @@
 **Spike Test** | 갑작스럽고 짧은 시간 동안 활동이 크게 증가하는 경우 시스템의 동작과 생존을 검증 | 매우 높음 | 짧음 (몇 분) | 시스템이 시즌별 이벤트에 대비하거나 트래픽이 자주 폭주하는 경우
 **Breakpoint Test** | 시스템의 용량 한계를 파악하기 위해 점차적으로 부하를 증가 | 중단될 때까지 증가 | 필요한 기간 동안 | 시스템의 상한을 찾기 위해 몇 번이나
 
+<br>
+
+### K6 사용 예시
+**1. K6 설치**
+- [K6 설치 방법](https://grafana.com/docs/k6/latest/set-up/install-k6/)
+
+<br>
+
+**2. script 작성**
+
+`test.js`
+```
+import http from "k6/http";
+
+const BASE_URL = __ENV.BASE_URL || "http://localhost:3333";
+
+export default function () {
+  let restrictions = {
+    maxCaloriesPerSlice: 500,
+    mustBeVegetarian: false,
+    excludedIngredients: ["pepperoni"],
+    excludedTools: ["knife"],
+    maxNumberOfToppings: 6,
+    minNumberOfToppings: 2,
+  };
+  let res = http.post(`${BASE_URL}/api/pizza`, JSON.stringify(restrictions), {
+    headers: {
+      "Content-Type": "application/json",
+      "X-User-ID": 23423,
+    },
+  });
+  console.log(`${res.json().pizza.name} (${res.json().pizza.ingredients.length} ingredients)`);
+}
+```
+
+<br>
+
+**3. script 실행**
+```
+k6 run test.js
+```
+
+<br>
+
+**4. 결과 확인**
+```
+          /\      |‾‾| /‾‾/   /‾‾/   
+     /\  /  \     |  |/  /   /  /    
+    /  \/    \    |     (   /   ‾‾\  
+   /          \   |  |\  \ |  (‾)  | 
+  / __________ \  |__| \__\ \_____/ .io
+
+     execution: local
+        script: test.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 1 iterations for each of 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+INFO[0000] The Big Pugliese (5 ingredients)              source=console
+
+     data_received..................: 686 B 483 B/s
+     data_sent......................: 323 B 227 B/s
+     http_req_blocked...............: avg=1.22ms   min=1.22ms   med=1.22ms   max=1.22ms   p(90)=1.22ms   p(95)=1.22ms  
+     http_req_connecting............: avg=223µs    min=223µs    med=223µs    max=223µs    p(90)=223µs    p(95)=223µs   
+     http_req_duration..............: avg=417.43ms min=417.43ms med=417.43ms max=417.43ms p(90)=417.43ms p(95)=417.43ms
+       { expected_response:true }...: avg=417.43ms min=417.43ms med=417.43ms max=417.43ms p(90)=417.43ms p(95)=417.43ms
+     http_req_failed................: 0.00% ✓ 0        ✗ 1  
+     http_req_receiving.............: avg=212µs    min=212µs    med=212µs    max=212µs    p(90)=212µs    p(95)=212µs   
+     http_req_sending...............: avg=72µs     min=72µs     med=72µs     max=72µs     p(90)=72µs     p(95)=72µs    
+     http_req_tls_handshaking.......: avg=0s       min=0s       med=0s       max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=417.15ms min=417.15ms med=417.15ms max=417.15ms p(90)=417.15ms p(95)=417.15ms
+     http_reqs......................: 1     0.703775/s
+     iteration_duration.............: avg=1.42s    min=1.42s    med=1.42s    max=1.42s    p(90)=1.42s    p(95)=1.42s   
+     iterations.....................: 1     0.703775/s
+     vus............................: 1     min=1      max=1
+     vus_max........................: 1     min=1      max=1
 
 
+running (00m01.4s), 0/1 VUs, 1 complete and 0 interrupted iterations
+default ✓ [======================================] 1 VUs  00m01.4s/10m0s  1/1 iters, 1 per VU
+```
+
+<br>
+
+**5. 측정 항목 분석**
+항목 | 설명
+:--: | --
+`http_reqs` | 요청 수(요청 비율)를 측정
+`http_req_failed` | 오류율(오류)을 측정
+`http_req_duration` | 응답 시간(대기 시간)을 측정
+`vus` | 가상 사용자 수(트래픽)를 측정
+
+등의 지표를 확인할 수 있다.
+
+더 자세한 사항은 [**메트릭 관련 문서**](https://grafana.com/docs/k6/latest/using-k6/metrics/)에서 확인
+
+<br><br><br>
 
 
 
