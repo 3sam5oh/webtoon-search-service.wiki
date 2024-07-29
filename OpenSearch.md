@@ -1,6 +1,7 @@
 > [!NOTE]
 > 
 > AWS OpenSearch Service를 Docker Image로 통해 local 환경에서 구현
+> 개발용이게 때문에 보안 플러그가 비활성화 되어 있습니다. Product 환경에 적용 x
 
 ## 개요
 이 가이드는 Docker와 Docker Compose를 사용하여 OpenSearch 로컬 개발 환경을 설정하는 방법을 설명합니다. 이 설정은 OpenSearch와 OpenSearch Dashboards를 포함하며, 다양한 환경 변수와 플러그인 설정이 포함되어 있습니다. 또한 초기화 스크립트를 통해 데이터 인덱싱을 자동화합니다.
@@ -29,19 +30,21 @@ project-root/
   -` opensearch-node1` 서비스는 `OpenSearch` 인스턴스를 설정합니다. 다양한 환경 변수를 통해 메모리 설정, 노드 이름, 클러스터 이름 등을 지정할 수 있습니다.
   - `opensearch-dashboards` 서비스는 `OpenSearch Dashboards`를 설정합니다. 이는 `OpenSearch` 데이터를 시각화하고 관리하는 데 사용됩니다.
   - `volumes`와 `networks`를 사용하여 데이터 지속성과 네트워크 연결을 관리합니다.
-
+***
 
 - `Dockerfile-opensearch`:
   - OpenSearch 2.15.0 이미지를 기본으로 사용하며, Nori 한국어 형태소 분석기 플러그인을 설치합니다.
   - 초기화 스크립트를 컨테이너에 복사하고 실행 권한을 설정합니다.
-
+***
 
 - `init-opensearch.sh`:
   - `OpenSearch`가 준비될 때까지 대기한 후, 인덱스가 없으면 새로운 인덱스를 생성하고 매핑 설정을 적용합니다.
   - `setup-opensearch.sh` 스크립트를 실행하여 데이터를 인덱싱합니다.
-  
+***
+
 - `setup-opensearch.sh`:
   - 외부 API에서 웹툰 데이터를 가져와 `OpenSearch`에 `인덱싱`합니다.
+***
 
 - `webtoon-mapping.json`:
   - 인덱스 설정 및 매핑을 정의하여 `OpenSearch`가 데이터를 올바르게 분석하고 저장할 수 있도록 합니다.
@@ -56,6 +59,8 @@ docker-compose -f docker-compose.dev.yml up --build
 docker-compose -f docker-compose.dev.yml up -d
 
 ```
+
+## 
 
 ![image](https://github.com/user-attachments/assets/a2f74fa0-688d-494d-b011-26f566e897f3)
 
