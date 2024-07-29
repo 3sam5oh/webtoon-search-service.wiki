@@ -19,7 +19,6 @@
 <!-- Project Architecture Section -->
 # [🔧 Port & Adapter Archt.](Port-&-Adapter-Architecture)
 - 📁 [Directory Structure](Port-&-Adapter-Architecture#-directory-structure)
-- 🎨 [Code Style](Port-&-Adapter-Architecture#-code-style)
 
 <!-- Docker / k8s -->
 # [🐳 Docker & Kubernetes](Docker-and-Kubernetes)
