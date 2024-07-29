@@ -143,7 +143,7 @@ GitHub Flow는 간단하고 효과적인 브랜칭 전략으로, 지속적인 �
    - 새로운 기능 개발이나 버그 수정을 위해 생성합니다.
    - main 브랜치에서 분기하여 생성합니다.
    - 명명 규칙: `작업유형/기능명`
-   - 예: `feature/payment-gateway`, `fix/login-error`
+   - 예: `feat/payment-gateway`, `fix/login-error`
 ```
 
 ### 작업 흐름
