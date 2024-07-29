@@ -46,6 +46,10 @@
 
 ## 📁 Directory Structure
 
+> [!NOTE]
+> 
+> 실제 적용 사례 및 개선 과정을 소개합니다
+
 ### Port & Adapter Architecture의 domain
 - 헥사고널 아키텍처에서의 도메인은 전통적인 mvc 아키텍처의 도메인의 개념과는 다르다.
 - 전통적인 mvc 아키텍처 도메인의 엔티티는 db와 연결되어야 하는 실제 필드값을 의미하며 ORM이 적용된다.
