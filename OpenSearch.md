@@ -1,3 +1,6 @@
+[OpenSearch JAVA USER_GUIDE 공식 링크](https://github.com/opensearch-project/opensearch-java/blob/main/USER_GUIDE.md)
+[OpenSearch Docker Image 공식 링크](https://hub.docker.com/r/opensearchproject/opensearch-dashboards)
+
 > [!NOTE]
 > 
 > AWS OpenSearch Service를 Docker Image로 통해 local 환경에서 구현
