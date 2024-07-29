@@ -2,6 +2,8 @@
 
 [OpenSearch Docker Image 공식 링크](https://hub.docker.com/r/opensearchproject/opensearch-dashboards)
 
+[OpenSearch Docker Image Version 링크](https://hub.docker.com/r/opensearchproject/opensearch/tags)
+
 [OpenSearch docker-compose 공식 링크](https://opensearch.org/docs/latest/install-and-configure/install-opensearch/docker/#sample-docker-composeyml)
 
 > [!NOTE]
