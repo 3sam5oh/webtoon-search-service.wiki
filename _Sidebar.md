@@ -32,11 +32,11 @@
 - 💊 [USE/RED](Metric-Design#-USE-/-RED)
 - 📝 [Metrics Design](Metric-Design#-Metrics-Desing)
 
-<!-- OpenSearch Section -->
-# [🍳 OpenSearch](OpenSearch)
-
 <!-- Load Test (with K6) -->
 # [⛰️ Load Test (with K6)](Load-Test-(with-K6))
+
+<!-- OpenSearch Section -->
+# [🍳 OpenSearch](OpenSearch)
 
 <!-- Java Version Migration -->
 # [✈️ Java V21 Migr.](Migration-in-jdk-Amazon-corretto-21)
