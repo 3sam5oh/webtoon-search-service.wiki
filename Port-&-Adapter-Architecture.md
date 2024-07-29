@@ -1,7 +1,8 @@
 # 🖥️ Port & Adapter Architecture
 
 [AWS Hexagonal Architecture 문서](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/hexagonal-architecture.html#:~:text=The%20hexagonal%20architecture%20pattern%2C%20which,or%20user%20interfaces%20(UIs))
-[도움이 되는 참고 링크](https://github.com/woowahan-hexagonal-architecture-study/get-your-hands-dirty-on-clean-architecture?tab=readme-ov-file)
+
+[우테코 참고 링크](https://github.com/woowahan-hexagonal-architecture-study/get-your-hands-dirty-on-clean-architecture?tab=readme-ov-file)
 
 ## ⬡ Hexagonal Architecture Pattern ?
 
