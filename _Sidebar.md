@@ -11,13 +11,13 @@
   - [PR Template Example](Ground-Rule#PR-Template-Example)
 
 <!-- System Architecture -->
-# [📐 System Architecture](System-Architecture)
+# [📐 System Archt](System-Architecture)
 
 <!-- BE Resources Section -->
 # [🧰 BE Resources](BE-Resources)
 
 <!-- Project Architecture Section -->
-# [🔧 Port & Adapter Architecture](Port-&-Adapter-Architecture)
+# [🔧 Port & Adapter Archt](Port-&-Adapter-Architecture)
 - 📁 [Directory Structure](Port-&-Adapter-Architecture#-directory-structure)
 - 🎨 [Code Style](Port-&-Adapter-Architecture#-code-style)
 
