@@ -17,7 +17,7 @@
 - 여러 화면과 db 연결을 고려한다면 헥사고널 아키텍처는 좋은 선택이 될 수 있다. 
 
 
-### 헥사고널 아키텍처를 적용한 디렉토리 구조 예시
+### 디렉토리 구조 예시
 
 <details>
 
@@ -73,8 +73,55 @@ src/
 ```
 </details>
 
+### 개선된 디렉토리 구조 예시
 
-### 헥사고널 아키텍처 코드 스타일을 고려한 개선 버전
+<details>
+
+```
+com.example.project
+├── ProjectApplication.java            // 메인 애플리케이션 클래스
+├── adapter                            // 외부 시스템과의 상호작용을 담당
+│   ├── config                         // 설정 관련 클래스들
+│   │   ├── AppConfig.java             // 애플리케이션 설정
+│   │   ├── SecurityConfig.java        // 보안 설정
+│   ├── persistence                    // 데이터베이스와의 상호작용을 담당
+│   │   ├── UserPersistenceAdapter.java  // 사용자 정보 저장소 어댑터
+│   │   ├── DataEntity.java            // 데이터 엔티티
+│   ├── rdbms                          // JPA 관련 어댑터
+│   │   ├── UserJpaAdapter.java        // JPA 사용자 저장소 어댑터
+│   ├── searchengine                   // 검색 엔진과의 상호작용을 담당
+│   │   ├── SearchEngineAdapter.java   // 검색 엔진 어댑터
+│   ├── web  // 웹 계층
+│       ├── user
+│       │   ├── UserController.java    // 사용자 컨트롤러
+│       ├── content
+│           ├── ContentController.java // 콘텐츠 컨트롤러
+│           ├── ContentResponse.java   // 콘텐츠 응답 DTO
+├── application                        // 비즈니스 로직과 애플리케이션 서비스
+│   ├── port  // 포트와 관련된 인터페이스
+│   │   ├── in
+│   │   │   ├── RegisterUserUseCase.java   // 사용자 등록 유스케이스
+│   │   │   ├── SearchContentUseCase.java  // 콘텐츠 검색 유스케이스
+│   │   ├── out
+│   │       ├── AddDataPort.java       // 데이터 추가 포트
+│   │       ├── LoadContentPort.java   // 콘텐츠 로드 포트
+│   ├── service
+│       ├── RegisterUserService.java   // 사용자 등록 서비스
+│       ├── SearchContentService.java  // 콘텐츠 검색 서비스
+├── common                             // 공통적으로 사용되는 클래스들
+│   ├── ApiResponse.java               // API 응답 공통 클래스
+│   ├── logs
+│   │   ├── LoggingAspect.java         // 로깅 어스펙트
+│   ├── metrics
+│       ├── MetricsConfig.java         // 메트릭 설정
+├── domain  // 도메인 모델
+│   ├── UserValidation.java            // 사용자 검증
+│   ├── SearchableContent.java         // 검색 가능한 콘텐츠
+
+```
+</details>
+
+### 실제 프로젝트 구조
 
 <details>
 
