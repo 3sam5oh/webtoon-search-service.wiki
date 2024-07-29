@@ -73,15 +73,6 @@ src/
 ```
 </details>
 
-### 테스트 Hexagonal Architecture 예시
-
-<details>
-
-```
-
-```
-</details>
-
 ### 헥사고널 아키텍처 코드 스타일을 고려한 개선 버전
 
 <details>
