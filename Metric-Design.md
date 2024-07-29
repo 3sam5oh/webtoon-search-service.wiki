@@ -3,7 +3,8 @@ Test Monitoring 관련으로 메트릭 디자인하면서 진행했던 내용 �
 ```
 
 ## 🔎 Metrics 
--  
+- 시스템의 성능과 상태를 모니터링하기 위해 수집되는 다양한 유형의 데이터. 이러한 데이터는 수치 형식으로 표현되며, 시스템의 다양한 측면에 대한 정량적 정보를 제공한다. 
+- 이런 정보를 수집, 저장, 쿼리 및 알람을 통해 모니터링할 수 있게 해주는 것이 Prometheus 등의 도구.  
 
 ## 💊 USE / RED
 ```
@@ -26,26 +27,34 @@ For every resource, check utilization, saturation, and errors.
 CPU 점유율은 낮은데 포화율이 높다? -> 스레드나 프로세스 분배가 잘못되어 있어서 하나의 CPU 코어에 일이 몰려있다. -> 스레드 풀을 사용해서 하나의 스레드에 몰린 작업을 분배하는 등의 조치를 취할 수 있음. 
 
 ##### Pros and cons
-- `Pros` : 
-- `Cons` : 
+- `Pros` :  'it solves about 80% of server issues with 5% of the effort', 'it can be applied to systems other than servers'. USE 방법론을 적용하여 디자인한 메트릭은 서버 뿐만 아니라 여러 시스템에 적용 가능하고, 적은 노력을 들여 높은 효율의 성능 개선을 이뤄낼 수 있다.
+- `Cons` :  다양한 정보를 얻을 수 있지만, MSA 구조에서는 신뢰하기가 힘듬(추상적이기 때문). 문제가 발생하는 것은 캐치 할 수 있지만 low level 메트릭(인프라 레벨의 메트릭)이어서 어느 어플리케이션의 어느 서비스에서 문제가 발생하는지 알 수 없음.  
 
-[참고 사이트](https://www.brendangregg.com/usemethod.html)
+[brendangregg](https://www.brendangregg.com/usemethod.html)
 
 #### 📕 RED
 ```
 “The USE Method doesn’t really apply to services; it applies to hardware, network disks, things like this,”
 “We really wanted a microservices-oriented monitoring philosophy, so we came up with the RED Method.”
+“모든 리소스에 대해 요청률(Rate), 오류율(Error), 지속시간(Duration)을 모니터링 하는 것을 강조”
 ```
-- USE와 
+- USE 방법론이 low level의 메트릭 수집을 강조했다면, RED 방법론은 Application 레벨의 메트릭을 강조
+- `Resource` : Application 의 Service 를 의미한다고 봐도 됨
+- `Rate` : 처리율. 어플리케이션이 처리하는 요청의 속도. ex) 초당 HTTP request 수.
+- `Error` : 오류 수. 요청이 실패하는 비율.ex) HTTP 500 error 비율
+- `Duration` : 처리 시간. 요청이 처리되는 데 걸리는 시간. ex) HTTP request 시간.  
+-  RED 방법론은 SLA(Service Level Agreement) 등의 파악에 사용될 수 있음. 
 
-
-[참고 사이트](https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/)
-
+[The RED Method](https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/)
 
 ## 📝 Metrics Design
 ```
 USE/RED 방법론을 참고해서 사용할 시스템에 적합한 메트릭 선정하기
 ```
+#### 고민 거리 
+> 어떤 메트릭을 수집해야 할 건지?
+
+
 #### 모니터링 대상 시스템
 ![image](https://github.com/user-attachments/assets/cf1941cd-d533-47c7-979b-9ed4698205c4)
 ![image](https://github.com/user-attachments/assets/4daafc64-d912-480d-bc49-81ae977c310c)
@@ -189,14 +198,12 @@ jvm.gc.overhead
 E
 ??기본 제공 merics중에서 에러 카운트 할만한 메트릭이 뭐가 있는지 
 
-
 RED
 R
 http.server.requests (총 HTTP 요청 수) 
 http.server.requests.active ( 현재 처리 중인 HTTP 요청 수 )
 -> 1분 단위로 끊어서 (총 HTTP 요청 - 현재 처리 중인 HTTP 요청) / 총 HTTP 요청 하면 
 요청이 얼마나 남아있는지를 알 수 있을 듯
-
 
 ??
 
