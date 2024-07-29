@@ -1,7 +1,10 @@
 > [!NOTE]
 > 
 > AWS OpenSearch Service를 Docker Image로 통해 local 환경에서 구현
-> 개발용이게 때문에 보안 플러그가 비활성화 되어 있습니다. Product 환경에 적용 x
+>
+> 보안 플러그가 비활성화 되어 있습니다. Product 환경에 적용 x
+>
+> OpenSearch 2.15 이미지를 기본으로 사용하며, Nori 한국어 형태소 분석기 플러그인을 자동으로 설치합니다.
 
 ## 개요
 이 가이드는 Docker와 Docker Compose를 사용하여 OpenSearch 로컬 개발 환경을 설정하는 방법을 설명합니다. 이 설정은 OpenSearch와 OpenSearch Dashboards를 포함하며, 다양한 환경 변수와 플러그인 설정이 포함되어 있습니다. 또한 초기화 스크립트를 통해 데이터 인덱싱을 자동화합니다.
@@ -60,9 +63,30 @@ docker-compose -f docker-compose.dev.yml up -d
 
 ```
 
-## 
+## 성능 최적화
+- 적절한 JVM 힙 메모리를 조정하여 최적화합니다.
+- OPENSEARCH_JAVA_OPTS=-Xms4g -Xmx4g # JVM 힙 메모리를 최대 4GB로 설정
 
+기존 8GB 설정 시
 ![image](https://github.com/user-attachments/assets/a2f74fa0-688d-494d-b011-26f566e897f3)
 
+4GB 설정 시
 ![image](https://github.com/user-attachments/assets/2e390912-03a7-49b7-b3e3-0dbe7a7aeba2)
+
+
+
+
+
+
+## 프로젝트 디렉토리 구조 및 파일 링크
+
+프로젝트의 전체 디렉토리 구조는 다음 링크에서 확인할 수 있습니다: [프로젝트 디렉토리 구조](https://github.com/3sam5oh/webtoon-recommendation-service/tree/main/webtoon-search-back/webtoon-search)
+
+### 주요 파일 링크
+
+- `docker-compose.dev.yml`: [여기에서 확인](https://github.com/3sam5oh/webtoon-recommendation-service/blob/main/webtoon-search-back/webtoon-search/docker-compose.dev.yml)
+- `Dockerfile-opensearch`: [여기에서 확인](https://github.com/3sam5oh/webtoon-recommendation-service/blob/main/webtoon-search-back/webtoon-search/docker/Dockerfile-opensearch)
+- `init-opensearch.sh`: [여기에서 확인](https://github.com/3sam5oh/webtoon-recommendation-service/blob/main/webtoon-search-back/webtoon-search/opensearch-init/init-opensearch.sh)
+- `setup-opensearch.sh`: [여기에서 확인](https://github.com/3sam5oh/webtoon-recommendation-service/blob/main/webtoon-search-back/webtoon-search/opensearch-init/setup-opensearch.sh)
+- `webtoon-mapping.json`: [여기에서 확인](https://github.com/3sam5oh/webtoon-recommendation-service/blob/main/webtoon-search-back/webtoon-search/opensearch-init/webtoon-mapping.json)
 
