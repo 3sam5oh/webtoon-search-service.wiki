@@ -1,6 +1,6 @@
 > [!NOTE]
 > 
-> aws opensearch service를 docker image로 통해 local 환경에서 구현해서 활용
+> AWS OpenSearch Service를 Docker Image로 통해 local 환경에서 구현해서 활용
 
 ![image](https://github.com/user-attachments/assets/a2f74fa0-688d-494d-b011-26f566e897f3)
 
