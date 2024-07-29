@@ -2,7 +2,7 @@
 
 [AWS Hexagonal Architecture 문서](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/hexagonal-architecture.html#:~:text=The%20hexagonal%20architecture%20pattern%2C%20which,or%20user%20interfaces%20(UIs))
 
-## ⬡ Hexagonal Architecture Pattern 란?
+## ⬡ Hexagonal Architecture Pattern ?
 
 ### 개요
 
