@@ -1,6 +1,6 @@
 > [!NOTE]
 > 
-> AWS OpenSearch Service를 Docker Image로 통해 local 환경에서 구현해서 활용
+> AWS OpenSearch Service를 Docker Image로 통해 local 환경에서 구현
 
 ## 개요
 이 가이드는 Docker와 Docker Compose를 사용하여 OpenSearch 로컬 개발 환경을 설정하는 방법을 설명합니다. 이 설정은 OpenSearch와 OpenSearch Dashboards를 포함하며, 다양한 환경 변수와 플러그인 설정이 포함되어 있습니다. 또한 초기화 스크립트를 통해 데이터 인덱싱을 자동화합니다.
