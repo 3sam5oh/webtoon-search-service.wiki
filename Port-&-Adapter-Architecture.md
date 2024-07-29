@@ -73,126 +73,72 @@ src/
 ```
 </details>
 
+
 ### 헥사고널 아키텍처 코드 스타일을 고려한 개선 버전
 
 <details>
 
 ```
-webtoon-search/      // root 디렉토리
-├── src/
-│   └── main/
-│       └── java/
-│           └── com/
-│               └── samsamohoh/
-│                   └── webtoonsearch/
-│                       ├── WebtoonSearchApplication.java
-│                       ├── adapter/
-│                       │   ├── in/
-│                       │   │   └── rest/
-│                       │   │       ├── SearchWebtoonController.java     // controller
-│                       │   │       └── dto/
-│                       │   │           └── WebtoonSearchResponseDto.java
-│                       │   └── out/
-│                       │       ├── opensearch/
-│                       │       │   └── OpenSearchWebtoonRepository.java // 외부 db 연결
-│                       │       └── persistence/
-│                       │           └── JpaUserRepository.java        // 향후 구현을 위한 자리 표시
-│                       ├── application/
-│                       │   ├── domain/
-│                       │   │   ├── SearchableWebtoon.java            // Serivce layer 구현을 위한 action 정의
-│                       │   │   └── User.java                         // 향후 구현을 위한 자리 표시
-│                       │   ├── port/
-│                       │   │   ├── in/
-│                       │   │   │   └── SearchWebtoonUseCase.java     // interface 추상화
-│                       │   │   └── out/
-│                       │   │       └── LoadWebtoonPort.java          // interface 추상화
-│                       │   └── service/
-│                       │       └── SearchWebtoonService.java         // UseCase 구현 클래스
-│                       └── config/
-│                           └── OpenSearchConfig.java                 // 외부 설정
-├── build.gradle
-└── docker-compose.dev.yml       // local 개발용 opensearch image pull
-```
-</details>
-
-### 헥사고널 아키텍처 코드 스타일을 고려한 개선 버전 2
-
-<details>
-
-```
-webtoon-search/
-├── src/
-│   └── main/
-│       ├── java/
-│       │   └── com/
-│       │       └── samsamohoh/
-│       │           └── webtoonsearch/
-│       │               ├── WebtoonSearchApplication.java
-│       │               ├── adapter/
-│       │               │   ├── in/
-│       │               │   │   └── web/
-│       │               │   │       ├── SearchWebtoonController.java
-│       │               │   │       └── vo/
-│       │               │   │           └── SearchWebtoonResponseVO.java
-│       │               │   └── out/
-│       │               │       └── persistence/
-│       │               │           ├── OpenSearchWebtoonAdapter.java
-│       │               │           ├── OpenSearchWebtoonRepository.java
-│       │               │           └── entity/
-│       │               │               └── SearchableWebtoonEntity.java
-│       │               └── application/
-│       │                   ├── domain/
-│       │                   │   └── SearchableWebtoon.java
-│       │                   ├── dto/
-│       │                   │   └── SearchWebtoonResultDTO.java
-│       │                   ├── port/
-│       │                   │   ├── in/
-│       │                   │   │   └── SearchWebtoonUseCase.java
-│       │                   │   └── out/
-│       │                   │       └── LoadWebtoonPort.java
-│       │                   └── service/
-│       │                       └── SearchWebtoonService.java
-│       └── resources/
-│           └── application.yml
-└── build.gradle
-```
-</details>
-
-### 헥사고널 아키텍처 코드 스타일을 고려한 개선 버전 3
-
-<details>
-
-```
 com.samsamohoh.webtoonsearch
+├── WebtoonSearchApplication.java
 ├── adapter
-│   ├── web
-│   │   ├── SearchWebtoonController.java
-│   │   ├── WebSearchResponse.java
+│   ├── config
+│   │   ├── SearchEngineConfig.java
+│   │   ├── SecurityConfig.java
 │   ├── persistence
+│   │   ├── MemberPersistenceAdapter.java
+│   │   ├── RegisterMemberEntity.java
 │   │   ├── SearchPersistenceAdapter.java
-│   │   └── SearchWebtoonEntity.java
+│   │   ├── SearchWebtoonEntity.java
+│   │   ├── SelectPersistenceAdapter.java
+│   │   ├── SelectRecordEntity.java
+│   ├── rdbms
+│   │   ├── MemberPersistenceAdapter.java
+│   │   ├── SelectRecordAdapter.java
 │   ├── searchengine
-│   │   └── SearchEngineAdapter.java
-│   └── config
-│       └── SearchEngineConfig.java
+│   │   ├── SearchEngineAdapter.java
+│   ├── web
+│       ├── member
+│       │   ├── OAuthController.java
+│       │   ├── OAuthResponse.java
+│       ├── webtoon
+│           ├── SearchWebtoonController.java
+│           ├── SearchWebtoonResponse.java
+│           ├── SelectRecordController.java
+│           ├── SelectRecordRequest.java
 ├── application
 │   ├── port
 │   │   ├── in
-│   │   │   ├── SearchWebtoonUseCase.java
-│   │   │   ├── SearchWebtoonCommand.java
-│   │   │   └── SearchWebtoonResult.java
-│   │   └── out
+│   │   │   ├── member
+│   │   │   │   ├── RegisterMemberCommand.java
+│   │   │   │   ├── RegisterMemberUseCase.java
+│   │   │   ├── webtoon
+│   │   │       ├── LoadWebtoonQuery.java
+│   │   │       ├── SearchWebtoonCommand.java
+│   │   │       ├── SearchWebtoonUseCase.java
+│   │   │       ├── SelectRecordUseCase.java
+│   │   │       ├── SelectWebtoonDTO.java
+│   │   │       ├── WebtoonResult.java
+│   │   ├── out
+│   │       ├── AddRecordPort.java
 │   │       ├── LoadWebtoonPort.java
-│   │       └── LoadWebtoonQuery.java
-│   │       └── LoadWebtoonResult.java
-│   └── service
-│       └── SearchWebtoonService.java
-├── domain
-│   └── SearchableWebtoon.java
+│   │       ├── SaveMemberPort.java
+│   ├── service
+│       ├── RegisterMemberService.java
+│       ├── SearchWebtoonService.java
+│       ├── SelectRecordService.java
 ├── common
 │   ├── ApiResponse.java
-│   └── GlobalExceptionHandler.java
-└── WebtoonSearchApplication.java
+│   ├── logs
+│   │   ├── LoggingAspect.java
+│   ├── metrics
+│       ├── CustomMetrics.java
+│       ├── config
+│           ├── MetricsConfig.java
+├── domain
+│   ├── MemberValidation.java
+│   ├── SearchableWebtoon.java
+
 ```
 </details>
 
