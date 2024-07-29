@@ -24,10 +24,12 @@
 ### 3-2. Logging
 (추가 예정 - 어느 부분에서 로그를 취득할건지 결정 필요) 
 
+
 [맨 위로 ↑](#system-architecture-temp--no-ha-no-load-balancing)
 
 ## 4. System Architecture - CICD architecture
 ![image](https://github.com/user-attachments/assets/cefef8e5-758d-41ad-aad2-7f8498b9b6dd)
+
 
 ## Purpose of use
 
