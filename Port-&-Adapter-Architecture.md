@@ -4,6 +4,8 @@
 
 [우테코 참고 링크](https://github.com/woowahan-hexagonal-architecture-study/get-your-hands-dirty-on-clean-architecture?tab=readme-ov-file)
 
+[Clean Architecture 링크](https://github.com/wikibook/clean-architecture)
+
 ## ⬡ Hexagonal Architecture Pattern ?
 
 ### 개요
