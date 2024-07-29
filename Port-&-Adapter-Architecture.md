@@ -77,7 +77,7 @@ src/
 - Application이 어떤 Action을 수행할 것인가에 대한 정의이며, Application 관점에서 허용할 수 있는 요청 사례(Inbound UseCase) 그리고 외부의 요청이 필요한 사례(Outbound Request)로 나뉘어서 정의를 하는 것이 실제 application port의 역할입니다.
 - Application에서 어떤 Action을 수행할 때는 Input, Output을 어떻게 받을지 "메시지"가 정의되어야 합니다.
 - Adapter의 port는 Application의 Port의 실제 구현체 역할을 담당합니다. 따라서 Adapter의 port는 본인이 In Adapter인지 Out Adapter인지 알 필요도 알 수도 없게 구현하였습니다. 경우에 따라 Inbound, Outbount로 쓰일 수 있기 때문입니다.
-- 현재는 적용 되어 있지 않지만 Port & Adapter 아키텍처를 적용하는 경우, gradle multi module이 추천됩니다. single module로만 구현되면 추후에 코드 중복이 발생하여 효율이 떨어질 수 있습니다. 
+- 현재는 적용되어 있지 않지만 Port & Adapter 아키텍처를 적용하는 경우, gradle multi module이 추천됩니다. single module로만 구현되면 추후에 코드 중복이 발생하여 효율이 떨어질 수 있습니다. 
 
 ### 개선된 디렉토리 구조 예시
 
