@@ -1,4 +1,7 @@
 # 🖥️ Port & Adapter Architecture
+
+[AWS Hexagonal Architecture 문서](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/hexagonal-architecture.html#:~:text=The%20hexagonal%20architecture%20pattern%2C%20which,or%20user%20interfaces%20(UIs))
+
 ## ⬡ Hexagonal Architecture Pattern 란?
 
 ### 개요
@@ -39,10 +42,6 @@
 ### 결론
 
 육각형 아키텍처는 복잡한 애플리케이션의 구조를 단순화하고, 유연성과 유지 보수성을 높이는 데 도움이 됩니다. 이를 통해 애플리케이션의 각 구성 요소를 독립적으로 개발하고 테스트할 수 있으며, 변화하는 요구 사항에 더 쉽게 대응할 수 있습니다.
-
-### 참고 링크
-
-- [AWS Hexagonal Architecture 문서](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/hexagonal-architecture.html#:~:text=The%20hexagonal%20architecture%20pattern%2C%20which,or%20user%20interfaces%20(UIs))
 
 
 ## 📁 Directory Structure
