@@ -21,10 +21,6 @@
 - 📁 [Directory Structure](Port-&-Adapter-Architecture#-directory-structure)
 - 🎨 [Code Style](Port-&-Adapter-Architecture#-code-style)
 
-<!-- Java Version Migration -->
-# [✈️ Java Version 21 Migration](Migration-in-jdk-Amazon-corretto-21)
-- 👀 [도움 되는 빌드 관련 명령어](Migration-in-jdk-Amazon-corretto-21#-도움이-될-수-있는-빌드-관련-명령어)
-
 <!-- Docker / k8s -->
 # [🐳 Docker & Kubernetes](Docker-and-Kubernetes)
 - 🐋 [Docker](Docker-and-Kubernetes#-Docker)
@@ -41,3 +37,7 @@
 
 <!-- Load Test (with K6) -->
 # [⛰️ Load Test (with K6)](Load-Test-(with-K6))
+
+<!-- Java Version Migration -->
+# [✈️ Java Version 21 Migration](Migration-in-jdk-Amazon-corretto-21)
+- 👀 [도움 되는 빌드 관련 명령어](Migration-in-jdk-Amazon-corretto-21#-도움이-될-수-있는-빌드-관련-명령어)
