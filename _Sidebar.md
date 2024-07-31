@@ -32,6 +32,11 @@
 - 💊 [USE/RED](Metric-Design#-USE-/-RED)
 - 📝 [Metrics Design](Metric-Design#-Metrics-Desing)
 
+<!-- Prometheus / Grafana -->
+# [🔥 Prometheus & Grafana](Prometheus-and-Grafana)
+- 🔥 [Prometheus](Prometheus-and-Grafana#-Prometheus)
+- 🦖 [Grafana](Prometheus-and-Grafana#-Grafana)
+
 <!-- Load Test (with K6) -->
 # [⛰️ Load Test (with K6)](Load-Test-(with-K6))
 
