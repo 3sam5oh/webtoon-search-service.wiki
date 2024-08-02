@@ -22,14 +22,14 @@ Helm Chart를 사용하여 구현하였습니다. Helm 관련 위키는 별도�
 <아키텍처>
 
 ### 2. Prometheus Install
-> Promehteus Helm Install
+> Promehteus Install (Helm Chart)
 
 ```
 
 ```
 
 ### 3. Grafana Install
-> Grafana Helm Install
+> Grafana Install (Helm Chart)
 
 **1. Grafana helm Repo add & update**
 ```
