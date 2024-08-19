@@ -43,6 +43,9 @@
 <!-- OpenSearch Section -->
 # [🍳 OpenSearch](OpenSearch)
 
+<!-- OAuth -->
+# [👤 OAuth](OAuth)
+
 <!-- Java Version Migration -->
 # [✈️ Java V21 Migr.](Migration-in-jdk-Amazon-corretto-21)
 - 👀 [도움 되는 빌드 관련 명령어](Migration-in-jdk-Amazon-corretto-21#-도움이-될-수-있는-빌드-관련-명령어)
