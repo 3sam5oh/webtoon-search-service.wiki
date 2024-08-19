@@ -52,7 +52,7 @@
 2. 클라이언트가 네이버 권한 서버에 인증 요청
 > 클라이언트 애플리케이션은 네이버의 권한 서버로 인증 요청을 보냄<br>
 > 이 요청에는 클라이언트 ID, 리디렉션 URI, 응답 유형(code), 그리고 요청된 권한 범위(scope)가 포함.<br>
-ex) https://nid.naver.com/oauth2.0/authorize?response_type=code&client_id={CLIENT_ID}&redirect_uri=REDIRECT_URI&state=STATE
+ex) https://nid.naver.com/oauth2.0/authorize?response_type=code&client_id={CLIENT_ID}&redirect_uri=REDIRECT_URI&state=STATE  <br>
 > response_type=code: 인증 코드를 요청하는 것을 의미<br>
 > client_id: 네이버 개발자 센터에서 발급받은 클라이언트 ID <br>
 > redirect_uri: 인증 후 리디렉션될 클라이언트의 URI <br>
