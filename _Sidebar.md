@@ -18,7 +18,6 @@
 
 <!-- Project Architecture Section -->
 # [🔧 Port & Adapter Archt.](Port-&-Adapter-Architecture)
--  ⬡ [Introduction](Port-&-Adapter-Architecture#-hexagonal-architecture-pattern-란)
 - 📁 [Directory Structure](Port-&-Adapter-Architecture#-directory-structure)
 
 <!-- Docker / k8s -->
