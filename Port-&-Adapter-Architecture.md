@@ -16,6 +16,8 @@
 
 따라서 헥사고널 아키텍처는 비즈니스의 로직을 외부 기술 스택에 의존하지 않게 함으로써, 로직의 재사용성과 유지보수을 높이고, 의존성 역전 원칙 (Dependency Inversion Principle)을 통해, 외부 특정 구현에 의존하지 않고 인터페이스에 의존하도록 설계 (상위 모듈 (High-level modules) 은 하위 모듈 (Low-level modules) 에 의존해서는 안 되며, 둘 다 추상화 (abstractions) 에 의존해야 한다)
 
+![image](https://github.com/user-attachments/assets/ff366677-ae90-45fb-800c-9f10048dccc9)
+
 ### 핵심 개념
 
 1. **Domain (도메인)**: 애플리케이션의 핵심 비즈니스 로직을 담당. 도메인 로직은 외부 시스템이나 프레임워크에 의존하지 않음.
