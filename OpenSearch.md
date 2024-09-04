@@ -71,6 +71,10 @@ docker-compose -f docker-compose.dev.yml up -d
 
 ```
 
+- bash 스크립트 실행이 시작되면 다음과 같은 로그를 확인할 수 있다.
+![image](https://github.com/user-attachments/assets/af2e18ef-13b7-4041-8deb-ca27383f4924)
+
+
 ## 메모리 최적화
 - 적절한 JVM 힙 메모리를 조정하여 최적화합니다.
 - OPENSEARCH_JAVA_OPTS=-Xms4g -Xmx4g # JVM 힙 메모리를 최대 4GB로 설정
