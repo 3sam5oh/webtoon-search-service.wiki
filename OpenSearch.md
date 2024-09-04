@@ -71,7 +71,7 @@ docker-compose -f docker-compose.dev.yml up -d
 
 ```
 
-## 성능 최적화
+## 메모리 최적화
 - 적절한 JVM 힙 메모리를 조정하여 최적화합니다.
 - OPENSEARCH_JAVA_OPTS=-Xms4g -Xmx4g # JVM 힙 메모리를 최대 4GB로 설정
 
