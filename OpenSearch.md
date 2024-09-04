@@ -37,6 +37,67 @@ project-root/
 ```
 
 ## 주요 설정 설명
+```mermaid
+flowchart LR
+    A("fa:fa-play 시작")
+    B("fab:fa-docker Docker<br>Compose")
+    C("fa:fa-database<br>OpenSearch DB")
+    D("fa:fa-chart-line<br>OpenSearch<br>Dashboards")
+    E{"fa:fa-question<br>인덱스<br>존재?"}
+    F["fa:fa-plus-square 인덱스 생성"]
+    G["fa:fa-cloud-download-alt 데이터 가져오기"]
+    H["fa:fa-file-import 인덱싱"]
+    I["fa:fa-fast-forward 초기화 건너뛰기"]
+    K("fa:fa-flag-checkered 완료")
+
+    A --> B
+    B --> C & D
+    C --> E
+    E -->|No| F
+    F --> G
+    G --> H
+    E -->|Yes| I
+    H & I --> K
+
+    subgraph 데이터처리 [" "]
+    F
+    G
+    H
+    end
+
+    %% 노드 스타일링
+    classDef default fill:#f9f9f9,stroke:#333,stroke-width:2px
+    classDef highlight fill:#e1f5fe,stroke:#0288d1,stroke-width:3px
+    classDef process fill:#e8f5e9,stroke:#4caf50,stroke-width:2px
+    classDef decision fill:#fff3e0,stroke:#ff9800,stroke-width:2px
+
+    class A,K highlight
+    class B,C,D process
+    class E decision
+    class F,G,H,I process
+
+    %% 노드별 스타일
+    style A font-weight:bold
+    style B font-weight:bold,fill:#dce9f1
+    style C font-weight:bold,fill:#fff0f5
+    style D font-weight:bold,fill:#f0f8ff
+    style E font-weight:bold
+    style F fill:#e6fffa
+    style G fill:#e6f3ff
+    style H fill:#fff5e6
+    style I fill:#f5e6ff
+    style K font-weight:bold
+    style 데이터처리 fill:none,stroke:none
+
+    %% 링크 스타일
+    linkStyle default stroke:#666,stroke-width:2px,fill:none
+
+    %% 노드에 링크 추가 (예시용 가상 링크)
+    click B "<a target='_blank' href='https://docs.docker.com/compose/'>Docker Compose Docs</a>"
+    click C "<a target='_blank' href='https://opensearch.org/docs/latest/'>OpenSearch Docs</a>"
+    click D "<a target='_blank' href='https://opensearch.org/docs/latest/dashboards/index/'>OpenSearch Dashboards Docs</a>"
+```
+
 - `docker-compose.dev.yml`:
   -` opensearch-node1` 서비스는 `OpenSearch` 인스턴스를 설정합니다. 다양한 환경 변수를 통해 메모리 설정, 노드 이름, 클러스터 이름 등을 지정할 수 있습니다.
   - `opensearch-dashboards` 서비스는 `OpenSearch Dashboards`를 설정합니다. 이는 `OpenSearch` 데이터를 시각화하고 관리하는 데 사용됩니다.
