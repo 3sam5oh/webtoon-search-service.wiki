@@ -38,6 +38,7 @@ project-root/
 
 ## 주요 설정 설명
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'fontSize': '30px', 'fontFamily': 'Arial' }}}%%
 flowchart LR
     A("fa:fa-play 시작")
     B("fab:fa-docker Docker<br>Compose")
