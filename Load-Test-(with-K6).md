@@ -195,11 +195,13 @@ default ✓ [======================================] 1 VUs  00m01.4s/10m0s  1/1 
 [**관련 문서**](https://github.com/schooldevops/k6-tutorials/blob/main/UsingK6/99_K6_Seminar.md)
 
 ## Service Level Indicator (SLI, 서비스 수준 척도)
+- 프로젝트에 관련된 실제 정보 필요, 어떤 것을 테스트를 할지에 대한 구체적인 트러블 슈팅을 기록하는 것이 더 적합할 것 같음
 
 ## Service Level Object (SLO, 서비스 수준 목표)
+- 프로젝트에 관련된 실제 정보 필요, SLI와 마찬가지
 
 ## Service Level Agreements (SLA, 서비스 수준 협약)
-
+- 프로젝트에 관련된 실제 정보 필요 (크게 고려 사항은 아닐 것 같음)
 
 
 
