@@ -192,6 +192,14 @@ default ✓ [======================================] 1 VUs  00m01.4s/10m0s  1/1 
 
 # SLI, SLO, SLA
 
+[**관련 문서**](https://github.com/schooldevops/k6-tutorials/blob/main/UsingK6/99_K6_Seminar.md)
+
+## Service Level Indicator (SLI, 서비스 수준 척도)
+
+## Service Level Object (SLO, 서비스 수준 목표)
+
+## Service Level Agreements (SLA, 서비스 수준 협약)
+
 
 
 
