@@ -42,7 +42,7 @@
 
 <!-- Load Test (with K6) -->
 # [⛰️ Load Test (with K6)](Load-Test-(with-K6))
-- [SLI, SLO, SLA](Load-Test-(with-k6)#SLI,-SLO,-SLA)
+- [SLI, SLO, SLA](Load-Test-(with-k6)#sli-slo-sla)
 
 <!-- OpenSearch Section -->
 # [🍳 OpenSearch](OpenSearch)
