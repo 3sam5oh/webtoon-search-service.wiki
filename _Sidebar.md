@@ -39,8 +39,10 @@
 - 🔥 [Prometheus](Prometheus-and-Grafana#-Prometheus)
 - 🦖 [Grafana](Prometheus-and-Grafana#-Grafana)
 - ⚒️ [실제 구현](Prometheus-and-Grafana#-구현)
+
 <!-- Load Test (with K6) -->
 # [⛰️ Load Test (with K6)](Load-Test-(with-K6))
+- [SLI, SLO, SLA](Load-Test-(with-k6)#SLI,-SLO,-SLA)
 
 <!-- OpenSearch Section -->
 # [🍳 OpenSearch](OpenSearch)
