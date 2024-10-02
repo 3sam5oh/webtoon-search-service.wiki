@@ -8,6 +8,8 @@
 - 주로 MSA 구조에서 유용하게 사용되지만, WebtoonSearch의 추천 서비스와 같이 비즈니스 로직 중 외부 API를 불러와야 할 경우 도입하여 문제 지점을 파악하는 것도 도움이 되기 때문에 도입하는 이유는 충분.
 
 ## 관련 용어
+![image](https://github.com/user-attachments/assets/df30791b-8b20-440b-96b8-f9c1bc158af6)
+
 **trace** : 사용자의 요청부터 응답 까지 전체 서비스 흐름을 기록한 하나의 요청 전체. 여러 개의 span으로 이루어짐 <br>
 **span** : 하나의 작업 단위 ( ex. gpt 프롬프팅, 데이터베이스 쿼리 등 )  <br>
 **trace Id** : 하나의 요청 전체를 추적하는데 사용하는 Id <br>
